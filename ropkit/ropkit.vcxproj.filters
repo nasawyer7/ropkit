@@ -13,15 +13,36 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\thread">
+      <UniqueIdentifier>{e96c2fed-cae9-425e-928f-26fd738e25de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\processevasion">
+      <UniqueIdentifier>{14f822f2-3569-4ec5-bf57-d7b6111ba711}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ropkit.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="createdummythread.h">
+      <Filter>Header Files\thread</Filter>
+    </ClCompile>
+    <ClCompile Include="dummythread.cpp">
+      <Filter>Header Files\thread</Filter>
+    </ClCompile>
+    <ClCompile Include="eprocessfinder.cpp">
+      <Filter>Header Files\processevasion</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="vulndriver.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ntdll.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="processhiding.h">
+      <Filter>Header Files\processevasion</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

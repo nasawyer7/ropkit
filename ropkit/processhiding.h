@@ -1,0 +1,4 @@
+#pragma once
+#include "global.h"
+UINT64 getprocessbypid(VulnerableDriver& driver, UINT64 pid);
+void hideprocessbypid(VulnerableDriver& driver, UINT64 pid);
