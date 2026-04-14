@@ -3,5 +3,5 @@
 #include "ntdll.h"
 #include "VulnerableDriverReadWrite.h"
 #include "createdummythread.h"
-#include "processhiding.h"
+#include "eprocess.h"
 

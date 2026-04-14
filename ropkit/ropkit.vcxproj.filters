@@ -27,7 +27,7 @@
     <ClCompile Include="createdummythread.h">
       <Filter>Header Files\thread</Filter>
     </ClCompile>
-    <ClCompile Include="eprocessfinder.cpp">
+    <ClCompile Include="eprocess.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="dummythread.cpp">
@@ -41,7 +41,7 @@
     <ClInclude Include="ntdll.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="processhiding.h">
+    <ClInclude Include="eprocess.h">
       <Filter>Header Files\processevasion</Filter>
     </ClInclude>
   </ItemGroup>
