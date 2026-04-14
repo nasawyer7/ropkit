@@ -36,6 +36,9 @@
     <ClCompile Include="thread.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="firstrop.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="global.h">
@@ -48,6 +51,9 @@
       <Filter>Header Files\processtructs</Filter>
     </ClInclude>
     <ClInclude Include="thread.h">
+      <Filter>Header Files\processtructs</Filter>
+    </ClInclude>
+    <ClInclude Include="ropchains.h">
       <Filter>Header Files\processtructs</Filter>
     </ClInclude>
   </ItemGroup>

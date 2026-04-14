@@ -5,4 +5,5 @@
 #include "createdummythread.h"
 #include "eprocess.h"
 #include "thread.h"
+#include "ropchains.h"
 
