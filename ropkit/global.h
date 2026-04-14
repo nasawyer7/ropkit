@@ -4,4 +4,5 @@
 #include "VulnerableDriverReadWrite.h"
 #include "createdummythread.h"
 #include "eprocess.h"
+#include "thread.h"
 

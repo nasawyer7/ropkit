@@ -143,11 +143,13 @@
     <ClCompile Include="dummythread.cpp" />
     <ClCompile Include="eprocess.cpp" />
     <ClCompile Include="ropkit.cpp" />
+    <ClCompile Include="thread.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="global.h" />
     <ClInclude Include="ntdll.h" />
     <ClInclude Include="eprocess.h" />
+    <ClInclude Include="thread.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -88,3 +88,4 @@ UINT64 getntoskrnlbase(VulnerableDriver& driver) {
         return (UINT64)drivers[0];
     }
 }
+

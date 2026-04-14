@@ -16,7 +16,7 @@
     <Filter Include="Header Files\thread">
       <UniqueIdentifier>{e96c2fed-cae9-425e-928f-26fd738e25de}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\processevasion">
+    <Filter Include="Header Files\processtructs">
       <UniqueIdentifier>{14f822f2-3569-4ec5-bf57-d7b6111ba711}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -33,6 +33,9 @@
     <ClCompile Include="dummythread.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="thread.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="global.h">
@@ -42,7 +45,10 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="eprocess.h">
-      <Filter>Header Files\processevasion</Filter>
+      <Filter>Header Files\processtructs</Filter>
+    </ClInclude>
+    <ClInclude Include="thread.h">
+      <Filter>Header Files\processtructs</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
