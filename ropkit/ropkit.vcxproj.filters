@@ -27,11 +27,11 @@
     <ClCompile Include="createdummythread.h">
       <Filter>Header Files\thread</Filter>
     </ClCompile>
-    <ClCompile Include="dummythread.cpp">
-      <Filter>Header Files\thread</Filter>
-    </ClCompile>
     <ClCompile Include="eprocessfinder.cpp">
-      <Filter>Header Files\processevasion</Filter>
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dummythread.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

