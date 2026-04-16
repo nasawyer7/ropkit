@@ -1,13 +1,11 @@
 #include "offsets.h"
 #include "global.h"
 #include <stdio.h>
-#include "../NTKernelWalkerLib/SymbolResolver.hpp"
+#include <dbghelp.h>
 
-#define HARDCODED_KIAPCINTERRUPT_RVA 0x6aeb1b
 
 bool initoffset(kerneloffsets& offsets) {
     ntstructs::NtoskrnlStructWalker w;
-
     printf("[*] Downloading/Parsing ntoskrnl.exe PDB symbols...\n");
     if (!w.Initialize()) {
         printf("[-] Failed to initialize PDB walker.\n");
@@ -42,9 +40,29 @@ bool initoffset(kerneloffsets& offsets) {
     if (ksb) offsets.KT_StackBase = ksb->offset;
     else { printf("[-] Failed to resolve _KTHREAD.StackBase\n"); return false; }
 
+    // Resolve KiApcInterrupt using the already loaded symbols (direct dbghelp)
+    HANDLE hProcess = GetCurrentProcess();
+    struct {
+        SYMBOL_INFOW symbol;
+        wchar_t name[MAX_SYM_NAME];
+    } symBuffer = {};
+    symBuffer.symbol.SizeOfStruct = sizeof(SYMBOL_INFOW);
+    symBuffer.symbol.MaxNameLen = MAX_SYM_NAME;
 
+    if (!SymFromNameW(hProcess, L"KiApcInterrupt", &symBuffer.symbol)) {
+        printf("[-] Failed to resolve KiApcInterrupt via dbghelp\n");
+        return false;
+    }
 
+    DWORD64 rva = symBuffer.symbol.Address - symBuffer.symbol.ModBase;
+    offsets.KiApcInterruptOffset = rva;
+    printf("[+] resolevd  KiApcInterrupt  0x%llx\n", rva);
 
+    // gadgets dont work
+    offsets.GADGET_pop_rcx_ret = 0;
+    offsets.GADGET_jmp_rax = 0;
+
+    //this freaking doesnt work apc is wrong
 
     printf("[+] All offsets resolved dynamically!\n");
     return true;

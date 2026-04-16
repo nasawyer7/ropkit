@@ -13,5 +13,7 @@ struct kerneloffsets {
 	UINT64 KT_StackBase;
 	UINT64 KiApcInterruptOffset;
 
+	UINT64 GADGET_pop_rcx_ret;
+	UINT64 GADGET_jmp_rax;
 };
 bool initoffset(kerneloffsets& offsets);
