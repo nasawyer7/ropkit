@@ -1,8 +1,8 @@
 #pragma once
 #include "global.h"
-UINT64 getprocessbypid(VulnerableDriver& driver, UINT64 pid);
-void hideprocessbypid(VulnerableDriver& driver, UINT64 pid);
-void tokenupgrader(VulnerableDriver& driver, UINT64 pid);
-void tokenupgradebyaddr(VulnerableDriver& driver, UINT64 addr);
-void unhidebyaddr(VulnerableDriver& driver, UINT64 addr);
-UINT64 getntoskrnlbase(VulnerableDriver& driver);
+UINT64 getprocessbypid(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& offsets);
+void hideprocessbypid(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& offsets);
+void tokenupgrader(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& offsets);
+void tokenupgradebyaddr(VulnerableDriver& driver, UINT64 addr, const kerneloffsets& offsets);
+void unhidebyaddr(VulnerableDriver& driver, UINT64 addr, const kerneloffsets& offsets);
+UINT64 getntoskrnlbase(VulnerableDriver& driver, const kerneloffsets& offsets);
