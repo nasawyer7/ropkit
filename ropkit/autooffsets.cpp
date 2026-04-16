@@ -1,69 +1,70 @@
 #include "offsets.h"
 #include "global.h"
 #include <stdio.h>
-#include <dbghelp.h>
+#include "NtoskrnlStructs.hpp"
+#include "GadgetEngine.h" // Your gutted giant file!
 
+bool initoffset(kerneloffsets & offsets) {
+    printf("[*] Initializing Dynamic Offset Engine...\n");
 
-bool initoffset(kerneloffsets& offsets) {
+    // ==========================================
+    // 1. STRUCTS (Using your existing walker)
+    // ==========================================
     ntstructs::NtoskrnlStructWalker w;
-    printf("[*] Downloading/Parsing ntoskrnl.exe PDB symbols...\n");
-    if (!w.Initialize()) {
-        printf("[-] Failed to initialize PDB walker.\n");
+    w.Initialize();
+
+    auto ResolveField = [&](const char* structName, const char* fieldName, ULONG64& target) -> bool {
+        auto field = w.GetField(structName, fieldName);
+        if (field) { target = field->offset; return true; }
         return false;
+        };
+
+    if (!ResolveField("_EPROCESS", "ActiveProcessLinks", offsets.EP_ActiveProcessLinks)) return false;
+    if (!ResolveField("_EPROCESS", "UniqueProcessId", offsets.EP_UniqueProcessId)) return false;
+    if (!ResolveField("_EPROCESS", "ThreadListHead", offsets.EP_ThreadListHead)) return false;
+    if (!ResolveField("_EPROCESS", "Token", offsets.EP_Token)) return false;
+    if (!ResolveField("_ETHREAD", "ThreadListEntry", offsets.ET_ThreadListEntry)) return false;
+    if (!ResolveField("_ETHREAD", "Cid", offsets.ET_Cid)) return false;
+    if (!ResolveField("_KTHREAD", "StackBase", offsets.KT_StackBase)) return false;
+
+
+    SymbolContext ctx{};
+    InitializeSymbols(kDefaultNtosPath, GetSymbolPath(), ctx);
+    ImageMapping img{};
+    if (!MapImageFile(kDefaultNtosPath, img)) return false;
+
+    // Resolve APIs (Base + Size)
+    auto kiApc = GetSymbolInfo(ctx, "KiApcInterrupt");
+    if (kiApc) {
+        offsets.KiApcInterruptBase = kiApc->rva;
+        printf("[+] KiApcInterrupt Base: 0x%llx\n", kiApc->rva);
     }
 
-    auto apl = w.GetField("_EPROCESS", "ActiveProcessLinks");
-    if (apl) offsets.EP_ActiveProcessLinks = apl->offset;
-    else { printf("[-] Failed to resolve _EPROCESS.ActiveProcessLinks\n"); return false; }
-
-    auto upi = w.GetField("_EPROCESS", "UniqueProcessId");
-    if (upi) offsets.EP_UniqueProcessId = upi->offset;
-    else { printf("[-] Failed to resolve _EPROCESS.UniqueProcessId\n"); return false; }
-
-    auto tlh = w.GetField("_EPROCESS", "ThreadListHead");
-    if (tlh) offsets.EP_ThreadListHead = tlh->offset;
-    else { printf("[-] Failed to resolve _EPROCESS.ThreadListHead\n"); return false; }
-
-    auto to = w.GetField("_EPROCESS", "Token");
-    if (to) offsets.EP_Token = to->offset;
-    else { printf("[-] Failed to resolve _EPROCESS.Token\n"); return false; }
-
-    auto tle = w.GetField("_ETHREAD", "ThreadListEntry");
-    if (tle) offsets.ET_ThreadListEntry = tle->offset;
-    else { printf("[-] Failed to resolve _ETHREAD.ThreadListEntry\n"); return false; }
-
-    auto cid = w.GetField("_ETHREAD", "Cid");
-    if (cid) offsets.ET_Cid = cid->offset;
-    else { printf("[-] Failed to resolve _ETHREAD.Cid\n"); return false; }
-
-    auto ksb = w.GetField("_KTHREAD", "StackBase");
-    if (ksb) offsets.KT_StackBase = ksb->offset;
-    else { printf("[-] Failed to resolve _KTHREAD.StackBase\n"); return false; }
-
-    // Resolve KiApcInterrupt using the already loaded symbols (direct dbghelp)
-    HANDLE hProcess = GetCurrentProcess();
-    struct {
-        SYMBOL_INFOW symbol;
-        wchar_t name[MAX_SYM_NAME];
-    } symBuffer = {};
-    symBuffer.symbol.SizeOfStruct = sizeof(SYMBOL_INFOW);
-    symBuffer.symbol.MaxNameLen = MAX_SYM_NAME;
-
-    if (!SymFromNameW(hProcess, L"KiApcInterrupt", &symBuffer.symbol)) {
-        printf("[-] Failed to resolve KiApcInterrupt via dbghelp\n");
-        return false;
+    auto zwTerm = GetSymbolInfo(ctx, "ZwTerminateThread");
+    if (zwTerm) {
+        offsets.ZwTerminateThreadOffset = zwTerm->rva;
+        printf("[+] ZwTerminateThread: 0x%llx\n", zwTerm->rva);
     }
 
-    DWORD64 rva = symBuffer.symbol.Address - symBuffer.symbol.ModBase;
-    offsets.KiApcInterruptOffset = rva;
-    printf("[+] resolevd  KiApcInterrupt  0x%llx\n", rva);
+    // Resolve Gadgets
+    auto GetGadget = [&](const std::string& query, ULONG64& target, bool needRet) {
+        auto hits = FindGadgetByText(img, query, needRet);
+        if (!hits.empty()) {
+            target = hits[0]; // Grab the first valid hit
+            printf("[+] Gadget ('%s') = 0x%llx\n", query.c_str(), target);
+        }
+        };
 
-    // gadgets dont work
-    offsets.GADGET_pop_rcx_ret = 0;
-    offsets.GADGET_jmp_rax = 0;
+    GetGadget("pop rcx ; ret", offsets.GADGET_pop_rcx_ret, true);
+    GetGadget("pop rdx ; ret", offsets.GADGET_pop_rdx_ret, true);
+    GetGadget("pop rax ; ret", offsets.GADGET_pop_rax_ret, true);
+    GetGadget("jmp rax", offsets.GADGET_jmp_rax, false);
+    GetGadget("ret", offsets.GADGET_ret, false);
 
-    //this freaking doesnt work apc is wrong
+    // Cleanup
+    UnmapImageFile(img);
+    SymCleanup(ctx.process);
 
-    printf("[+] All offsets resolved dynamically!\n");
+    printf("\n[:0]8======D Everything dynamic and good !!! 8======D \n");
     return true;
 }

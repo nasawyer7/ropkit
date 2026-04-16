@@ -154,6 +154,7 @@
     <ClCompile Include="NtoskrnlStructs.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GadgetEngine.h" />
     <ClInclude Include="global.h" />
     <ClInclude Include="ntdll.h" />
     <ClInclude Include="eprocess.h" />
