@@ -9,6 +9,7 @@ It will essentially be a rootkit based on rop chaining, and it works with HVCI a
 Please create an issue! Would not reccomend using without having a kernel debugger available. 
 
 Current functions: 
+```
 dummy: Creates a small rop chain that simply returns thread after it finishes. 
 hide pid: hides a process by removing it from the Eprocess linked list. Hides it from most usermode checks. 
 unhide address: if you hide a process, and then stop it, the computer will blue screen. Use this to unhide a process. 
@@ -16,16 +17,22 @@ upgrade pid: gives the process the system token.
 upaddr address: If you hid your process, you can't call it by pid anymore. This way you can hide a process, then upgrade it to system. 
 read address: reads a kernel address
 write address data: writes data to a kernel address. 
-
+```
 
 WIP. 
 
 Yet to implement:
+
 COP/JOP style chains 
+
 SSDT hijack
+
 Useful pre-built chains
+
 Chaining other binaries together
+
 Use without providing EPROCESS pointer struct, so you would launch this program as admin. (even with w r/w prim, you need to leak kernel mem somehow)
+
 Better documentation
 
 This was built using my friend's https://github.com/Kalagious/VulnerableDriver and https://github.com/Kalagious/VulnerableDriverReadWrite library. 
