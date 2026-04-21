@@ -17,7 +17,13 @@ int main(int argc, char** argv) {
 
 
     driver.EnablePrimitives();
-    printf("if you got this far your driver prim works :)\n");
+
+    UINT64 eprocesslocation = driver.GetEPROCESS();
+    if (eprocesslocation == 0)
+    {
+        printf("Need to run as admin, you do not provide an EPROCESS struct. Finding struct now.\n");
+        eprocesslocation = admineprocess(driver, offsets);
+    }
 
 
     if (argc < 2) {

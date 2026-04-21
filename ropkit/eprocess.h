@@ -6,3 +6,5 @@ void tokenupgrader(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& of
 void tokenupgradebyaddr(VulnerableDriver& driver, UINT64 addr, const kerneloffsets& offsets);
 void unhidebyaddr(VulnerableDriver& driver, UINT64 addr, const kerneloffsets& offsets);
 UINT64 getntoskrnlbase(VulnerableDriver& driver, const kerneloffsets& offsets);
+UINT64 admineprocess(VulnerableDriver& driver, const kerneloffsets& offsets);
+

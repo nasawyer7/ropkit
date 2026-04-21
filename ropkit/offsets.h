@@ -13,6 +13,7 @@ struct kerneloffsets {
 	UINT64 KT_StackBase;
 	UINT64 KiApcInterruptBase;
 	UINT64 ZwTerminateThreadOffset;
+	UINT64 PsInitialSystemProcess;
 
 	UINT64 GADGET_pop_rcx_ret;
 	UINT64 GADGET_pop_rdx_ret;

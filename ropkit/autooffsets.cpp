@@ -2,14 +2,11 @@
 #include "global.h"
 #include <stdio.h>
 #include "NtoskrnlStructs.hpp"
-#include "GadgetEngine.h" // Your gutted giant file!
+#include "GadgetEngine.h"
 
 bool initoffset(kerneloffsets & offsets) {
     printf("[*] Initializing Dynamic Offset Engine...\n");
 
-    // ==========================================
-    // 1. STRUCTS (Using your existing walker)
-    // ==========================================
     ntstructs::NtoskrnlStructWalker w;
     w.Initialize();
 
@@ -33,12 +30,19 @@ bool initoffset(kerneloffsets & offsets) {
     ImageMapping img{};
     if (!MapImageFile(kDefaultNtosPath, img)) return false;
 
-    // Resolve APIs (Base + Size)
+    // Resolve APIs
     auto kiApc = GetSymbolInfo(ctx, "KiApcInterrupt");
     if (kiApc) {
         offsets.KiApcInterruptBase = kiApc->rva;
         printf("[+] KiApcInterrupt Base: 0x%llx\n", kiApc->rva);
     }
+    
+    auto psinit = GetSymbolInfo(ctx, "PsInitialSystemProcess");
+    if (psinit) {
+        offsets.PsInitialSystemProcess = psinit->rva;
+        printf("[+] PsInitialSystemProcess: 0x%llx\n", psinit->rva);
+    }
+
 
     auto zwTerm = GetSymbolInfo(ctx, "ZwTerminateThread");
     if (zwTerm) {
@@ -65,6 +69,6 @@ bool initoffset(kerneloffsets & offsets) {
     UnmapImageFile(img);
     SymCleanup(ctx.process);
 
-    printf("\n[:0]8======D Everything dynamic and good !!! 8======D \n");
+    printf("\n[:0]= Everything dynamic and good !!! \n");
     return true;
 }
