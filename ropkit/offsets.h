@@ -6,6 +6,9 @@ struct kerneloffsets {
 	UINT64 EP_ThreadListHead;
 	UINT64 EP_Token;
 	UINT64 EP_UniqueProcessId;
+	UINT64 EP_PS_PROTECTION;
+	UINT64 EP_SignatureLevel;
+	UINT64 EP_SectionSignatureLevel;
 
 	UINT64 ET_Cid;
 
@@ -21,4 +24,4 @@ struct kerneloffsets {
 	UINT64 GADGET_jmp_rax;
 	UINT64 GADGET_ret;
 };
-bool initoffset(kerneloffsets& offsets);
+bool initoffset(kerneloffsets& offsets, bool rop);
