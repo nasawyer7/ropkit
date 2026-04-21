@@ -21,25 +21,22 @@ write address data: writes data to a kernel address.
 
 WIP. 
 
-Yet to implement:
-
-COP/JOP style chains 
-
-SSDT hijack
-
-Useful pre-built chains
-
-Chaining other binaries together
-
-Use without providing EPROCESS pointer struct, so you would launch this program as admin. (even with w r/w prim, you need to leak kernel mem somehow)
-
-Better documentation
+* Yet to implement:
+* COP/JOP style chains 
+* SSDT hijack
+* Useful pre-built chains
+* Chaining other binaries together for ROP
+* CFG bypass and test
+* PPL downgrade
+* Credential Guard - requires physical r/w, not just a kernel r/w. Use https://github.com/bytewreck/DumpGuard to dump current passwords or  https://github.com/ErenCanOzmn/CredentialGuardBypass to patch the system for the future.
+* Use without providing EPROCESS pointer struct, so you would launch this program as admin. (even with w r/w prim, you need to leak kernel mem somehow)
+* Better documentation
 
 This was built using my friend's https://github.com/Kalagious/VulnerableDriver and https://github.com/Kalagious/VulnerableDriverReadWrite library. 
 
 To use, provide a library with two different functions: A kernel read, and a kernel write. If you would like to launch this from a medium integrity process, then include a way to leak the address of kernel memory and find EPROCESS struct.  
 
-Thank you so much to Connar Mcgar, and Exploit Pack for making this possible. 
+Thank you so much to Connar Mcgar, and Juan Sacco from Exploit Pack for making this possible. 
 
 I heavily use https://github.com/jsacco/NTKernelWalkerLib/tree/main. This got taken down on github, but there is a copy of the executable version here. https://github.com/mangazoot/ntoskrnlwalker. 
 
