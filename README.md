@@ -30,13 +30,10 @@ write address data: writes data to a kernel address.
 WIP. 
 
 * Yet to implement:
-* COP/JOP style chains 
 * SSDT hijack
 * Useful pre-built chains
-* Chaining other binaries together for ROP
-* CFG bypass and test
 * freezing processes
-* kernel callbacks? if someone requests it, if not i dont really see the point when i can get code exec
+* kernel callbacks?
 * Better documentation
 
 # Methods of kernel code execution on windows
@@ -44,9 +41,12 @@ WIP.
 There are three main methods of executing code in the kernel on windows. I only implement one of them, but shortly will have all three. 
 1. Rop chain. Fully supported. 
 This is blocked by kernel shadow stack, but this is still not enabled by default on most computers. Only works on intel 12gen +.
-2. COP/JOP style chains. -> working on it rn
-Issue in implementation: CFG (control flow guard) is enabled on many devices and makes it extremely hard to setup the initial config, as I must branch into real functions instead of simply many small gadgets. This becomes much harder to control and setup.
-3. SSDT hijack.
+2. worawit callback. -> not a priority to implement right now, HLAT blocks this. also requires a 3-d party driver, or just a nice driver without CFG.
+https://github.com/worawit/malk#required-drivers
+Not really going to implement this. I might eventually, not really a large priority. Intel vt-rp (default on intel 12 gen+) blocks this. no block on amd systems. 
+3. COP/JOP -> struggling with finding a way to start the chain. Also requires a 3-d party driver or one without CFG.
+Might eventually implement this. not sure how to overwrite the first return address. 
+5. SSDT hijack. -> working on it
 Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. -- this is in theory, I havent tested this yet. 
 
 This can remove PPL, but does not bypass Control Flow Guard. That requires physical memory r/w, not just a kernel r/w. 
