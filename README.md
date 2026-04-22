@@ -65,12 +65,11 @@ More information is found in the folder labeled useful.
 There are four main methods of executing code in the kernel on windows. I implement two of them. 
 1. Rop chain. Fully supported. 
 This is blocked by kernel shadow stack, but this is still not enabled by default on most computers. Only works on intel 12gen +.
-2. worawit callback. -> not a priority to implement right now, HLAT blocks this - but is not on most computers. also requires a 3d party driver, or just a nice driver without CFG.
-https://github.com/worawit/malk#required-drivers
+2. worawit callback. -> not a priority to implement right now, HLAT blocks this - but is not on most computers.I plan to use a remap attack for this to work.
 Not really going to implement this. I might eventually, not really a large priority. Intel vt-rp (default on intel 12 gen+) blocks this. no block on amd systems. 
-3. COP/JOP -> struggling with finding a way to start the chain. Also requires a 3d party driver or one without CFG.
+3. COP/JOP -> struggling with finding a way to start the chain. Also requires a 3d party driver or one without CFG.But really one of the best options. 
 Might eventually implement this. not sure how to overwrite the first return address with shadow stacks. This should bypass shadow stacks if it does work. keeping this as a backup solution when more stuff fails in the future when its blocked. 
-4. SSDT hijack. -> working on it
-Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. - this is in theory, I havent tested this yet.
+4. SSDT hijack. -> working on it, blocked by HLAT. 
+Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. - this is in theory, I havent tested this yet. Working on this rn. 
 not much info here, just this from exploit pack: https://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
 
