@@ -16,25 +16,25 @@ This takes kernel memory r/w prim and will use useful attacker functions. This i
 Please create an issue! Would not reccomend using without having a kernel debugger available. 
 
 # Kernel Code Execution features 
-```
+
 * dummy: Creates a small rop chain that simply returns thread after it finishes. Can edit this as much as possible.
 blocked by shadow stack (if enabled!) 
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 blocked by HLAT and intel VT-rp(if enabled! most likely not) 
 * unfreeze pid: same but psresumeprocess.
 blocked by HLAT (if enabled! most likely not) 
-```
+
 
 # Data only features
-```
-hide pid: hides a process by removing it from the Eprocess linked list. Hides it from most usermode checks. 
-unhide address: if you hide a process, and then stop it, the computer will blue screen. Use this to unhide a process. 
-upgrade pid: gives the process the system token. 
-upaddr address: If you hid your process, you can't call it by pid anymore. This way you can hide a process, then upgrade it to system.
-ppl pid: removes ppl protection given the pid. 
-read address: reads a kernel address
-write address data: writes data to a kernel address.
-```
+
+* hide pid: hides a process by removing it from the Eprocess linked list. Hides it from most usermode checks. 
+* unhide address: if you hide a process, and then stop it, the computer will blue screen. Use this to unhide a process. 
+* upgrade pid: gives the process the system token. 
+* upaddr address: If you hid your process, you can't call it by pid anymore. This way you can hide a process, then upgrade it to system.
+* ppl pid: removes ppl protection given the pid. 
+* read address: reads a kernel address
+* write address data: writes data to a kernel address.
+
 
 WIP. 
 
