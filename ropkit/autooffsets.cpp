@@ -78,7 +78,11 @@ bool initoffset(kerneloffsets & offsets, bool rop) {
         printf("[+] KeServiceDescriptorTable: 0x%llx\n", keservice->rva);
     }
 
-
+    auto PsResumeProcess = GetSymbolInfo(ctx, "PsResumeProcess");
+    if (PsResumeProcess) {
+        offsets.PsResumeProcess = PsResumeProcess->rva;
+        printf("[+] PsResumeProcess: 0x%llx\n", PsResumeProcess->rva);
+    }
 
     
     auto zwTerm = GetSymbolInfo(ctx, "ZwTerminateThread");

@@ -126,19 +126,11 @@ int main(int argc, char** argv) {
     }
     else if (mode == "freeze") {
         UINT64 pid = stoi(argv[2]);
-        freezer(driver, pid, true, offsets);
+        FreezeProcess(driver, pid, offsets);
     }
     else if (mode == "unfreeze") {
         UINT64 pid = stoi(argv[2]);
-        freezer(driver, pid, false, offsets);
-    }
-
-    else if (mode == "ssdt") {
-        UINT64 pid = stoi(argv[2]);
-        ssdt(driver, pid, false, offsets);
-    }
-    else if (mode == "remap") {
-        remap(driver, offsets);
+        UnfreezeProcess(driver, pid, offsets);
     }
     
 

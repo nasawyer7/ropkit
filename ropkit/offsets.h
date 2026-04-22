@@ -22,6 +22,7 @@ struct kerneloffsets {
 	UINT64 KeServiceDescriptorTable;
 	UINT64 PsSuspendProcess;
 	UINT64 MiGetPteAddress;
+	UINT64 PsResumeProcess;
 
 	UINT32 Syscall_NtSetQuotaInformationFile;
 
