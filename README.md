@@ -15,25 +15,34 @@ This takes kernel memory r/w prim and will use useful attacker functions. This i
 
 Please create an issue! Would not reccomend using without having a kernel debugger available. 
 
-# Features: 
+# Kernel Code Execution features 
 ```
-dummy: Creates a small rop chain that simply returns thread after it finishes. Can edit this as much as possible. 
+* dummy: Creates a small rop chain that simply returns thread after it finishes. Can edit this as much as possible.
+blocked by shadow stack (if enabled!) 
+* freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
+blocked by HLAT and intel VT-rp(if enabled! most likely not) 
+* unfreeze pid: same but psresumeprocess.
+blocked by HLAT (if enabled! most likely not) 
+```
+
+# Data only features
+```
 hide pid: hides a process by removing it from the Eprocess linked list. Hides it from most usermode checks. 
 unhide address: if you hide a process, and then stop it, the computer will blue screen. Use this to unhide a process. 
 upgrade pid: gives the process the system token. 
 upaddr address: If you hid your process, you can't call it by pid anymore. This way you can hide a process, then upgrade it to system.
 ppl pid: removes ppl protection given the pid. 
 read address: reads a kernel address
-write address data: writes data to a kernel address. 
+write address data: writes data to a kernel address.
 ```
 
 WIP. 
 
 Yet to implement:
-* SSDT hijack
-* Useful pre-built chains
-* freezing processes
 * Better documentation
+* include libraries
+* callback hijacking
+
 
 This can remove PPL, but does not bypass Control Flow Guard. That requires physical memory r/w, not just a kernel r/w. 
 Use https://github.com/bytewreck/DumpGuard to dump current passwords or  https://github.com/ErenCanOzmn/CredentialGuardBypass, or remove PPL on lsass and inject into it directly. 
@@ -65,11 +74,19 @@ More information is found in the folder labeled useful.
 There are four main methods of executing code in the kernel on windows. I implement two of them. 
 1. Rop chain. Fully supported. 
 This is blocked by kernel shadow stack, but this is still not enabled by default on most computers. Only works on intel 12gen +.
-2. worawit callback. -> not a priority to implement right now, HLAT blocks this - but is not on most computers.I plan to use a remap attack for this to work.
+2. worawit callback. -> not a priority to implement right now, HLAT blocks this - but is not on most computers. I plan to use a remap attack for this to work.
 Not really going to implement this. I might eventually, not really a large priority. Intel vt-rp (default on intel 12 gen+) blocks this. no block on amd systems. 
-3. COP/JOP -> struggling with finding a way to start the chain. Also requires a 3d party driver or one without CFG.But really one of the best options. 
+3. COP/JOP -> struggling with finding a way to start the chain. Also requires a 3d party driver or one without CFG. But really one of the best options. nothing will block this if I can set it up good. 
 Might eventually implement this. not sure how to overwrite the first return address with shadow stacks. This should bypass shadow stacks if it does work. keeping this as a backup solution when more stuff fails in the future when its blocked. 
-4. SSDT hijack. -> working on it, blocked by HLAT. 
-Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. - this is in theory, I havent tested this yet. Working on this rn. 
-not much info here, just this from exploit pack: https://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
+4. SSDT hijack. -> fully supported! 
+Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. - this is in theory, I havent tested this yet. Working on this rn. - edit it works :D
 
+heavily based off of this article by exploit pack: https://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
+
+
+# most useful resources:
+
+Remapping method: https://tandasat.github.io/blog/2023/07/05/intel-vt-rp-part-1.html
+SSDT hijack: ttps://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
+Vergilius project: https://www.vergiliusproject.com/kernels/x64/windows-11/25h2/_MI_VISIBLE_STATE
+Connor mgcar: https://connormcgarr.github.io/hvci/
