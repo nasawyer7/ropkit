@@ -47,7 +47,7 @@ bool initoffset(kerneloffsets & offsets, bool rop) {
     if (!ResolveField("_KTHREAD", "StackBase", offsets.KT_StackBase)) return false;
     if (!ResolveField("_EPROCESS", "Protection", offsets.EP_PS_PROTECTION)) return false;
     if (!ResolveField("_EPROCESS", "SignatureLevel", offsets.EP_SignatureLevel)) return false;
-    if (!ResolveField("_EPROCESS", "SectionSignatureLevel", offsets.EP_SectionSignatureLevel)) return false;
+    if (!ResolveField("_KTHREAD", "SuspendCount", offsets.KT_SuspendCount)) return false;
 
 
 

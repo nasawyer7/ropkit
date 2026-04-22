@@ -11,6 +11,7 @@ struct kerneloffsets {
 	UINT64 EP_SectionSignatureLevel;
 
 	UINT64 ET_Cid;
+	UINT64 KT_SuspendCount;
 
 	UINT64 ET_ThreadListEntry;
 	UINT64 KT_StackBase;

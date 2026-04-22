@@ -124,6 +124,14 @@ int main(int argc, char** argv) {
         UINT64 pid = stoi(argv[2]);
         removeppl(driver, pid, offsets);
     }
+    else if (mode == "freeze") {
+        UINT64 pid = stoi(argv[2]);
+        freezer(driver, pid, true, offsets);
+    }
+    else if (mode == "unfreeze") {
+        UINT64 pid = stoi(argv[2]);
+        freezer(driver, pid, false, offsets);
+    }
 
     driver.CleanUp();
     return 0;

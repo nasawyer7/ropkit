@@ -8,4 +8,4 @@ void unhidebyaddr(VulnerableDriver& driver, UINT64 addr, const kerneloffsets& of
 UINT64 getntoskrnlbase(VulnerableDriver& driver, const kerneloffsets& offsets);
 UINT64 admineprocess(VulnerableDriver& driver, const kerneloffsets& offsets);
 void removeppl(VulnerableDriver& driver, UINT64 pid, const kerneloffsets& offsets);
-
+void freezer(VulnerableDriver& driver, UINT64 pid, bool freeze, const kerneloffsets& offsets);
