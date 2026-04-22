@@ -87,6 +87,9 @@ heavily based off of this article by exploit pack: https://www.exploitpack.com/b
 # most useful resources:
 
 Remapping method: https://tandasat.github.io/blog/2023/07/05/intel-vt-rp-part-1.html
+
 SSDT hijack: ttps://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
+
 Vergilius project: https://www.vergiliusproject.com/kernels/x64/windows-11/25h2/_MI_VISIBLE_STATE
+
 Connor mgcar: https://connormcgarr.github.io/hvci/
