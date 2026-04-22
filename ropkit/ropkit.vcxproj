@@ -148,6 +148,7 @@
     <ClCompile Include="dummythread.cpp" />
     <ClCompile Include="eprocess.cpp" />
     <ClCompile Include="firstrop.cpp" />
+    <ClCompile Include="remap.cpp" />
     <ClCompile Include="ropkit.cpp" />
     <ClCompile Include="thread.cpp" />
     <ClCompile Include="SymbolResolver.cpp" />
@@ -159,6 +160,7 @@
     <ClInclude Include="ntdll.h" />
     <ClInclude Include="eprocess.h" />
     <ClInclude Include="offsets.h" />
+    <ClInclude Include="remap.h" />
     <ClInclude Include="ropchains.h" />
     <ClInclude Include="thread.h" />
   </ItemGroup>

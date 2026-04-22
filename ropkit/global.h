@@ -9,4 +9,5 @@
 #include "ropchains.h"
 #include "NtoskrnlStructs.hpp"
 #include <optional>
+#include "remap.h"
 

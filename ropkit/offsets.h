@@ -11,13 +11,19 @@ struct kerneloffsets {
 	UINT64 EP_SectionSignatureLevel;
 
 	UINT64 ET_Cid;
-	UINT64 KT_SuspendCount;
-
 	UINT64 ET_ThreadListEntry;
+	UINT64 KT_SuspendCount;
 	UINT64 KT_StackBase;
+	UINT64 MI_PageLists;
+
 	UINT64 KiApcInterruptBase;
 	UINT64 ZwTerminateThreadOffset;
 	UINT64 PsInitialSystemProcess;
+	UINT64 KeServiceDescriptorTable;
+	UINT64 PsSuspendProcess;
+	UINT64 MiGetPteAddress;
+
+	UINT32 Syscall_NtSetQuotaInformationFile;
 
 	UINT64 GADGET_pop_rcx_ret;
 	UINT64 GADGET_pop_rdx_ret;

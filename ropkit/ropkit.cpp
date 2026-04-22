@@ -133,6 +133,15 @@ int main(int argc, char** argv) {
         freezer(driver, pid, false, offsets);
     }
 
+    else if (mode == "ssdt") {
+        UINT64 pid = stoi(argv[2]);
+        ssdt(driver, pid, false, offsets);
+    }
+    else if (mode == "remap") {
+        remap(driver, offsets);
+    }
+    
+
     driver.CleanUp();
     return 0;
 }
