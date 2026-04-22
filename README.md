@@ -29,11 +29,10 @@ write address data: writes data to a kernel address.
 
 WIP. 
 
-* Yet to implement:
+Yet to implement:
 * SSDT hijack
 * Useful pre-built chains
 * freezing processes
-* kernel callbacks?
 * Better documentation
 
 This can remove PPL, but does not bypass Control Flow Guard. That requires physical memory r/w, not just a kernel r/w. 
@@ -63,13 +62,13 @@ More information is found in the folder labeled useful.
 
 # Methods of kernel code execution on windows
 
-There are four main methods of executing code in the kernel on windows. I only implement one of them, and I will likely add two or three more soon. 
+There are four main methods of executing code in the kernel on windows. I implement two of them. 
 1. Rop chain. Fully supported. 
 This is blocked by kernel shadow stack, but this is still not enabled by default on most computers. Only works on intel 12gen +.
 2. worawit callback. -> not a priority to implement right now, HLAT blocks this - but is not on most computers. also requires a 3d party driver, or just a nice driver without CFG.
 https://github.com/worawit/malk#required-drivers
 Not really going to implement this. I might eventually, not really a large priority. Intel vt-rp (default on intel 12 gen+) blocks this. no block on amd systems. 
-3. COP/JOP -> struggling with finding a way to start the chain. Also requires a 3-d party driver or one without CFG.
+3. COP/JOP -> struggling with finding a way to start the chain. Also requires a 3d party driver or one without CFG.
 Might eventually implement this. not sure how to overwrite the first return address with shadow stacks. This should bypass shadow stacks if it does work. keeping this as a backup solution when more stuff fails in the future when its blocked. 
 4. SSDT hijack. -> working on it
 Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. - this is in theory, I havent tested this yet.
