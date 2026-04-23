@@ -22,7 +22,10 @@ blocked by shadow stack (if enabled!)
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 blocked by HLAT and intel VT-rp(if enabled! most likely not) 
 * unfreeze pid: same but psresumeprocess.
-blocked by HLAT (if enabled! most likely not) 
+blocked by HLAT (if enabled! most likely not)
+* cop/jop chain -> requires 3d party driver (wip)
+* kernel callback -> requires 3d party driver (wip).
+blocked by HLAT
 
 
 # Data only features
@@ -42,6 +45,7 @@ Yet to implement:
 * Better documentation
 * include libraries
 * callback hijacking
+* cop/jop chain
 
 
 This can remove PPL, but does not bypass Control Flow Guard. That requires physical memory r/w, not just a kernel r/w. 
@@ -71,7 +75,7 @@ More information is found in the folder labeled useful.
 
 # Methods of kernel code execution on windows
 
-There are four main methods of executing code in the kernel on windows. I implement two of them. 
+There are four main methods of executing code in the kernel on windows that I am aware of. I implement two of them. 
 1. Rop chain. Fully supported. 
 This is blocked by kernel shadow stack, but this is still not enabled by default on most computers. Only works on intel 12gen +.
 2. worawit callback. -> not a priority to implement right now, HLAT blocks this - but is not on most computers. I plan to use a remap attack for this to work.
@@ -81,15 +85,17 @@ Might eventually implement this. not sure how to overwrite the first return addr
 4. SSDT hijack. -> fully supported! 
 Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. - this is in theory, I havent tested this yet. Working on this rn. - edit it works :D
 
-heavily based off of this article by exploit pack: https://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
-
-
 # most useful resources:
+This was made by combining other people's research together into an easy to use project. 
 
 Remapping method: https://tandasat.github.io/blog/2023/07/05/intel-vt-rp-part-1.html
 
-SSDT hijack: ttps://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
+SSDT hijack method: ttps://www.exploitpack.com/blogs/news/bypassing-kernel-code-execution-a-data-only-ssdt-hijack-under-hvci-but-how
 
-Vergilius project: https://www.vergiliusproject.com/kernels/x64/windows-11/25h2/_MI_VISIBLE_STATE
+Vergilius project for initial offsets: https://www.vergiliusproject.com/kernels/x64/windows-11/25h2/_MI_VISIBLE_STATE
 
-Connor mgcar: https://connormcgarr.github.io/hvci/
+Connor mgcar rop kit setup: https://connormcgarr.github.io/hvci/
+
+kernel callback method: https://github.com/worawit/malk
+
+kernel callback explination: https://datafarm-cybersecurity.medium.com/code-execution-against-windows-hvci-f617570e9df0
