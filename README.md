@@ -77,9 +77,9 @@ There are four main methods of executing code in the kernel on windows that I am
 | Method          | Blocked by       | Requires                                       |
 | --------------- | ---------------- | ---------------------------------------------- |
 | Rop chain       | Shadow stacks    | N/A                                            |
-| Callback hijack | HLAT/Intel VT-RP | W/X usermode allocation and driver without CFG |
+| Callback hijack | HLAT/Intel VT-RP | Driver without CFG |
 | COP/JOP chain   | N/A              | Driver without CFG                             |
-| SSDT hijack     | HLAT/Intel VT-RP | W/X usermode allocation                        |
+| SSDT hijack     | HLAT/Intel VT-RP | N/A                      |
 
 1. Rop chain. Fully supported. 
 This is blocked by kernel shadow stack, but this is still not enabled by default on most computers. Only works on intel 12gen +.
