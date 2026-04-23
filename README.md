@@ -1,11 +1,9 @@
 # ropkit
-#### Given a r/w primitive, this will be able to execute assembly in a rop chain on the kernel, and do other normal kernel attacks. 
+#### Given a virtual r/w primitive, this is able to execute data kernel attacks kernel code execution 
 
 You bring the r/w primitive from a vulnerable driver, I provide an easy framework for turning that into useful red teaming functions on an device with HVCI. 
 
-It is fully dynamic! Should work on all versions of windows, although I develop on Win11 Pro 25H2. 
-
-It will essentially be a rootkit based on rop chaining, and it works with HVCI and VBS enabled. Until the shadowstack is eneabled by default, this will work. And even when the shadow stack is enabled, JOP/COP has not been implemented on windows. 
+It is fully dynamic! Should work on all versions of windows, although I develop on Win11 Pro 25H2. It will essentially be a rootkit based on rop chaining and other data attacks, and it works with HVCI and VBS enabled. I include four different methods of code execution in a hardened environment. [read](#Methods of kernel code execution on windows)
 
 # Usability:
 
