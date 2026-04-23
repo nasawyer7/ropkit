@@ -3,8 +3,7 @@
 
 You bring the r/w primitive from a vulnerable driver, I provide an easy framework for turning that into useful red teaming functions on an device with HVCI. 
 
-It is fully dynamic! Should work on all versions of windows, although I develop on Win11 Pro 25H2. It will essentially be a rootkit based on rop chaining and other data attacks, and it works with HVCI and VBS enabled. I include four different methods of code execution in a hardened environment. [read](#Methods of kernel code execution on windows)
-
+It is fully dynamic! Should work on all versions of windows, although I develop on Win11 Pro 25H2. It will essentially be a rootkit based on rop chaining and other data attacks, and it works with HVCI and VBS enabled. I include four different methods of code execution in a hardened environment. [[Information Here](#code-execution-methods)]
 # Usability:
 
 This can run as medium integrity if your driver exploit can leak the EPROCESS structure. If this is not doable, then this must run as high integrity so SEDEBUG privilege can be enabled. If you need this to run as medium integrity, find your own memory leak. 
@@ -71,7 +70,7 @@ Bring your own vulnerable driver with a r/w primitive! Provide a library with th
 ```
 More information is found in the folder labeled useful. 
 
-# Methods of kernel code execution on windows
+# Code execution methods
 
 There are four main methods of executing code in the kernel on windows that I am aware of. I implement two of them. 
 1. Rop chain. Fully supported. 
