@@ -72,7 +72,15 @@ More information is found in the folder labeled useful.
 
 # Code execution methods
 
-There are four main methods of executing code in the kernel on windows that I am aware of. I implement two of them. 
+There are four main methods of executing code in the kernel on windows that I am aware of. I implement two of them. Here is a quick overview of their downsides:
+
+| Method          | Blocked by       | Requires                                       |
+| --------------- | ---------------- | ---------------------------------------------- |
+| Rop chain       | Shadow stacks    | N/A                                            |
+| Callback hijack | HLAT/Intel VT-RP | W/X usermode allocation and driver without CFG |
+| COP/JOP chain   | N/A              | Driver without CFG                             |
+| SSDT hijack     | HLAT/Intel VT-RP | W/X usermode allocation                        |
+
 1. Rop chain. Fully supported. 
 This is blocked by kernel shadow stack, but this is still not enabled by default on most computers. Only works on intel 12gen +.
 2. worawit callback. -> not a priority to implement right now, HLAT blocks this - but is not on most computers. I plan to use a remap attack for this to work.
@@ -81,6 +89,7 @@ Not really going to implement this. I might eventually, not really a large prior
 Might eventually implement this. not sure how to overwrite the first return address with shadow stacks. This should bypass shadow stacks if it does work. keeping this as a backup solution when more stuff fails in the future when its blocked. 
 4. SSDT hijack. -> fully supported! 
 Not much information at all about this attack. I will implememnt this once I get a good cop or jop chain. Will work for a while most likely. When KDP blocks it, we can use Remaping attack (on amd devices) or non HLAT (intel vt-rp) enabled devices. - this is in theory, I havent tested this yet. Working on this rn. - edit it works :D
+
 
 # most useful resources:
 This was made by combining other people's research together into an easy to use project. 
