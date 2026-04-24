@@ -47,9 +47,8 @@ int main(int argc, char** argv) {
     if (mode == "dummy") {
         
         HANDLE getthreadHandle = createdummyThread();
-        initoffset(offsets, true);
+        initoffset(offsets, true); //if someone ever makes this faster make sure u add sleep (1000) here so the thread can suspend
 
-        Sleep(500);
         DWORD tid = GetThreadId(getthreadHandle);
         if (getthreadHandle == (HANDLE)-1)
         {

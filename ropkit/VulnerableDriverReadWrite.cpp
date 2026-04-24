@@ -3,7 +3,7 @@
 
 void VulnerableDriver::EnablePrimitives() {
 
-	printf(" [*] Attempting to get Device Handle\n");
+	printf("[*] Attempting to get Device Handle\n");
 
 	hDevice = CreateFileW(L"\\\\.\\VulnDriver", GENERIC_ALL, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_SYSTEM, 0);
 

@@ -80,22 +80,10 @@ bool initoffset(kerneloffsets & offsets, bool rop) {
 
 
     HMODULE ntdll = GetModuleHandleA("ntdll.dll");
-    if (ntdll) {
-        FARPROC stub = GetProcAddress(ntdll, "NtSetQuotaInformationFile");
-        if (stub) {
-            // Read the 32-bit integer at offset +4 of the stub
-            uint32_t sysno = *(uint32_t*)((uint8_t*)stub + 4);
-            offsets.Syscall_NtSetQuotaInformationFile = sysno;
-            printf("[+] NtSetQuotaInformationFile Syscall Index: 0x%x\n", sysno);
-        }
-        else {
-            printf("[-]failed to grab NtSetQuotaInformationFile in ntdll.\n");
-        }
-    }
-    else {
-        printf("[-] failed to grab ntdll.dll handle.\n");
-    }
-
+    FARPROC stub = GetProcAddress(ntdll, "NtSetQuotaInformationFile");
+    uint32_t sysno = *(uint32_t*)((uint8_t*)stub + 4);
+    offsets.Syscall_NtSetQuotaInformationFile = sysno;
+    printf("[+] NtSetQuotaInformationFile Syscall Index: 0x%x\n", sysno);
 
 
 
