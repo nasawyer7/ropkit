@@ -4,9 +4,10 @@
 You bring the r/w primitive from a vulnerable driver, I provide an easy framework for turning that into useful red teaming functions on an device with HVCI. 
 
 It is fully dynamic! Should work on all versions of windows, although I develop on Win11 Pro 25H2. It will essentially be a rootkit based on rop chaining and other data attacks, and it works with HVCI and VBS enabled. I include four different methods of code execution in a hardened environment. [[Information Here](#code-execution-methods)]
-# Usability:
 
-This can run as medium integrity if your driver exploit can leak the EPROCESS structure. If this is not doable, then this must run as high integrity so SEDEBUG privilege can be enabled. If you need this to run as medium integrity, find your own memory leak. 
+# Restrictions:
+
+This can run as medium integrity if your driver exploit can leak the EPROCESS structure. If this is not doable, then this must run as high integrity so SEDEBUG privilege can be enabled. If you need this to run as medium integrity and you cannot leak this structure, find your own memory leak. 
 
 This takes kernel memory r/w prim and will use useful attacker functions. This is not for a physical memory r/w prim as you would find in a DMA (direct memory access) device, instead this is for driver vulns. 
 
@@ -39,8 +40,6 @@ blocked by HLAT
 WIP. 
 
 Yet to implement:
-* Better documentation
-* include libraries
 * callback hijacking
 * cop/jop chain
 
@@ -49,16 +48,7 @@ This can remove PPL, but does not bypass Control Flow Guard. That requires physi
 Use https://github.com/bytewreck/DumpGuard to dump current passwords or  https://github.com/ErenCanOzmn/CredentialGuardBypass, or remove PPL on lsass and inject into it directly. 
 
 
-This was built using my friend's https://github.com/Kalagious/VulnerableDriver and https://github.com/Kalagious/VulnerableDriverReadWrite library. 
-
-To use, provide a library with two different functions: A kernel read, and a kernel write. If you would like to launch this from a medium integrity process, then include a way to leak the address of kernel memory and find EPROCESS struct.  
-
-Thank you so much to Connar Mcgar, and Juan Sacco from Exploit Pack for making this possible. 
-
-I heavily use https://github.com/jsacco/NTKernelWalkerLib/tree/main. This got taken down on github, but there is a copy of the executable version here. https://github.com/mangazoot/ntoskrnlwalker. MAGNAZOOT IS A VIRUS DO NOT BUILD!!! but steal the code, its great, and Juan will unfortunately not post any of his programs online again, so this is one of the only backups. 
-
-
-# BYOVD
+# BYOVD and Initial setup
 Bring your own vulnerable driver with a r/w primitive! Provide a library with these functions: 
 ```
 	void EnablePrimitives();
@@ -68,7 +58,13 @@ Bring your own vulnerable driver with a r/w primitive! Provide a library with th
 	void Write(UINT64 iDestinationAddr, UINT64 data);
   void getEPROCESS(); //if you cannot find this structure, make it = 0. 
 ```
-More information is found in the folder labeled useful. 
+More information is found in the folder labeled useful.
+
+For testing this, review the VulnerableDriverReadWrite.h and VulnerableDriverReadWrite.cpp. Replace the contents with your own exploit. 
+
+The current version uses the unsigned Vulnerable Driver used in .sys. If you simply want to set this up and run this project as is, start that driver with sc.exe and compile this framework. 
+
+To successfully use the dynamic offsets, you need some dll's included in useful. These are windows sdk dll's, you can provide new copies as well. 
 
 # Code execution methods
 
@@ -102,6 +98,15 @@ Vergilius project for initial offsets: https://www.vergiliusproject.com/kernels/
 
 Connor mgcar rop kit setup: https://connormcgarr.github.io/hvci/
 
+
 kernel callback method: https://github.com/worawit/malk
 
 kernel callback explination: https://datafarm-cybersecurity.medium.com/code-execution-against-windows-hvci-f617570e9df0
+
+This was built using my friend's https://github.com/Kalagious/VulnerableDriver and https://github.com/Kalagious/VulnerableDriverReadWrite library. 
+
+To use, provide a library with two different functions: A kernel read, and a kernel write. If you would like to launch this from a medium integrity process, then include a way to leak the address of kernel memory and find EPROCESS struct.  
+
+Thank you so much to Connar Mcgar, and Juan Sacco from Exploit Pack for making this possible. 
+
+I heavily use https://github.com/jsacco/NTKernelWalkerLib/tree/main. This got taken down on github, but there is a copy of the executable version here. https://github.com/mangazoot/ntoskrnlwalker. MAGNAZOOT IS A VIRUS DO NOT BUILD!!! but steal the code, its great, and Juan will unfortunately not post any of his programs online again, so this is one of the only backups. 
