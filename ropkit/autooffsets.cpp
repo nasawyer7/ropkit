@@ -4,6 +4,21 @@
 #include "NtoskrnlStructs.hpp"
 #include "GadgetEngine.h"
 
+#define RESOLVE_FIELD(struct_name, field_name, target_var) \
+    if (!ResolveField(struct_name, field_name, offsets.target_var)) { \
+        printf("[!] Failed to resolve " struct_name "->" field_name "\n"); \
+        return false; \
+    }
+
+#define RESOLVE_SYM(name, target_var) \
+    if (auto sym = GetSymbolInfo(ctx, name)) { \
+        offsets.target_var = sym->rva; \
+        printf("[+] " name " : 0x%llx\n", sym->rva); \
+    } else { \
+        printf("[!] Failed to resolve symbol: " name "\n"); \
+        return false; \
+    }
+
 bool initoffset(kerneloffsets & offsets, bool rop) {
     printf("[*] Initializing Dynamic Offset Engine...\n");
 
@@ -14,6 +29,12 @@ bool initoffset(kerneloffsets & offsets, bool rop) {
     InitializeSymbols(kDefaultNtosPath, GetSymbolPath(), ctx);
     ImageMapping img{};
     if (!MapImageFile(kDefaultNtosPath, img)) return false;
+
+    auto ResolveField = [&](const char* structName, const char* fieldName, ULONG64& target) -> bool {
+        auto field = w.GetField(structName, fieldName);
+        if (field) { target = field->offset; return true; }
+        return false;
+        };
 
     if (rop) {
         auto GetGadget = [&](const std::string& query, ULONG64& target, bool needRet) {
@@ -32,69 +53,30 @@ bool initoffset(kerneloffsets & offsets, bool rop) {
         return true;
     }
 
-    auto ResolveField = [&](const char* structName, const char* fieldName, ULONG64& target) -> bool {
-        auto field = w.GetField(structName, fieldName);
-        if (field) { target = field->offset; return true; }
-        return false;
-        };
 
-    if (!ResolveField("_EPROCESS", "ActiveProcessLinks", offsets.EP_ActiveProcessLinks)) return false;
-    if (!ResolveField("_EPROCESS", "UniqueProcessId", offsets.EP_UniqueProcessId)) return false;
-    if (!ResolveField("_EPROCESS", "ThreadListHead", offsets.EP_ThreadListHead)) return false;
-    if (!ResolveField("_EPROCESS", "Token", offsets.EP_Token)) return false;
-    if (!ResolveField("_ETHREAD", "ThreadListEntry", offsets.ET_ThreadListEntry)) return false;
-    if (!ResolveField("_ETHREAD", "Cid", offsets.ET_Cid)) return false;
-    if (!ResolveField("_KTHREAD", "StackBase", offsets.KT_StackBase)) return false;
-    if (!ResolveField("_EPROCESS", "Protection", offsets.EP_PS_PROTECTION)) return false;
-    if (!ResolveField("_EPROCESS", "SignatureLevel", offsets.EP_SignatureLevel)) return false;
-    if (!ResolveField("_KTHREAD", "SuspendCount", offsets.KT_SuspendCount)) return false;
+
+    RESOLVE_FIELD("_EPROCESS", "ActiveProcessLinks", EP_ActiveProcessLinks);
+    RESOLVE_FIELD("_EPROCESS", "UniqueProcessId", EP_UniqueProcessId);
+    RESOLVE_FIELD("_EPROCESS", "ThreadListHead", EP_ThreadListHead);
+    RESOLVE_FIELD("_EPROCESS", "Token", EP_Token);
+    RESOLVE_FIELD("_ETHREAD", "ThreadListEntry", ET_ThreadListEntry);
+    RESOLVE_FIELD("_ETHREAD", "Cid", ET_Cid);
+    RESOLVE_FIELD("_KTHREAD", "StackBase", KT_StackBase);
+    RESOLVE_FIELD("_EPROCESS", "Protection", EP_PS_PROTECTION);
+    RESOLVE_FIELD("_EPROCESS", "SignatureLevel", EP_SignatureLevel);
+    RESOLVE_FIELD("_KTHREAD", "SuspendCount", KT_SuspendCount);
 
 
 
 
-    // Resolve APIs
-    auto kiApc = GetSymbolInfo(ctx, "KiApcInterrupt");
-    if (kiApc) {
-        offsets.KiApcInterruptBase = kiApc->rva;
-        printf("[+] KiApcInterrupt Base: 0x%llx\n", kiApc->rva);
-    }
-    
-    auto psinit = GetSymbolInfo(ctx, "PsInitialSystemProcess");
-    if (psinit) {
-        offsets.PsInitialSystemProcess = psinit->rva;
-        printf("[+] PsInitialSystemProcess: 0x%llx\n", psinit->rva);
-    }
-    
-
-    auto psus = GetSymbolInfo(ctx, "PsSuspendProcess");
-    if (psus) {
-        offsets.PsSuspendProcess = psus->rva;
-        printf("[+] PsSuspendProcess: 0x%llx\n", psus->rva);
-    }
-    
-    auto keservice = GetSymbolInfo(ctx, "KeServiceDescriptorTable");
-    if (keservice) {
-        offsets.KeServiceDescriptorTable = keservice->rva;
-        printf("[+] KeServiceDescriptorTable: 0x%llx\n", keservice->rva);
-    }
-
-    auto PsResumeProcess = GetSymbolInfo(ctx, "PsResumeProcess");
-    if (PsResumeProcess) {
-        offsets.PsResumeProcess = PsResumeProcess->rva;
-        printf("[+] PsResumeProcess: 0x%llx\n", PsResumeProcess->rva);
-    }
-
-    
-    auto zwTerm = GetSymbolInfo(ctx, "ZwTerminateThread");
-    if (zwTerm) {
-        offsets.ZwTerminateThreadOffset = zwTerm->rva;
-        printf("[+] ZwTerminateThread: 0x%llx\n", zwTerm->rva);
-    }
-    auto mis = GetSymbolInfo(ctx, "MiGetPteAddress");
-    if (mis) {
-        offsets.MiGetPteAddress = mis->rva;
-        printf("[+] MiGetPteAddress: 0x%llx\n", mis->rva);
-    }
+    RESOLVE_SYM("KiApcInterrupt", KiApcInterruptBase);
+    RESOLVE_SYM("PsInitialSystemProcess", PsInitialSystemProcess);
+    RESOLVE_SYM("PsSuspendProcess", PsSuspendProcess);
+    RESOLVE_SYM("KeServiceDescriptorTable", KeServiceDescriptorTable);
+    RESOLVE_SYM("PsSetCreateProcessNotifyRoutine", PsSetCreateProcessNotifyRoutine);
+    RESOLVE_SYM("PsResumeProcess", PsResumeProcess);
+    RESOLVE_SYM("ZwTerminateThread", ZwTerminateThreadOffset);
+    RESOLVE_SYM("MiGetPteAddress", MiGetPteAddress);
 
 
     HMODULE ntdll = GetModuleHandleA("ntdll.dll");

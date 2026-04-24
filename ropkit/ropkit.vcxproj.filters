@@ -42,6 +42,15 @@
     <ClCompile Include="autooffsets.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="remap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SymbolResolver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="NtoskrnlStructs.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="global.h">
@@ -61,6 +70,12 @@
     </ClInclude>
     <ClInclude Include="offsets.h">
       <Filter>Header Files\processtructs</Filter>
+    </ClInclude>
+    <ClInclude Include="GadgetEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="remap.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -126,4 +126,7 @@ typedef struct _SYSTEM_HANDLE_INFORMATION
 } SYSTEM_HANDLE_INFORMATION, * PSYSTEM_HANDLE_INFORMATION;
 
 // Prototype for ntdll!NtQuerySystemInformation
+//and added this one for ninformationfile. 
+typedef NTSTATUS(NTAPI* pNtSetQuotaInformationFile)(HANDLE, PVOID, PVOID, ULONG);
+
 typedef NTSTATUS(WINAPI* NtQuerySystemInformation_t)(SYSTEM_INFORMATION_CLASS SystemInformationClass, PVOID SystemInformation, ULONG SystemInformationLength, PULONG ReturnLength);

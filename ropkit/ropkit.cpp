@@ -132,7 +132,7 @@ int main(int argc, char** argv) {
         UINT64 pid = stoi(argv[2]);
         UnfreezeProcess(driver, pid, offsets);
     }
-    
+
 
     driver.CleanUp();
     return 0;
