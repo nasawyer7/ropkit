@@ -51,6 +51,9 @@
     <ClCompile Include="NtoskrnlStructs.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="VulnerableDriverReadWrite.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="global.h">
@@ -75,6 +78,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="remap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="VulnerableDriverReadWrite.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
