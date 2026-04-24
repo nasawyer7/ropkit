@@ -53,7 +53,7 @@ Yet to implement:
 * cop/jop chain
 
 
-This can remove PPL, but does not bypass Control Flow Guard. That requires physical memory r/w, not just a kernel r/w. 
+This can remove PPL, but does not bypass Credential Guard. That requires physical memory r/w, not just a kernel r/w. 
 Use https://github.com/bytewreck/DumpGuard to dump current passwords or  https://github.com/ErenCanOzmn/CredentialGuardBypass, or remove PPL on lsass and inject into it directly. 
 
 
