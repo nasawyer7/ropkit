@@ -5,11 +5,13 @@ You bring the r/w primitive from a vulnerable driver, I provide an easy framewor
 
 It is fully dynamic! Should work on all versions of windows, although I develop on Win11 Pro 25H2. It will essentially be a rootkit based on rop chaining and other data attacks, and it works with HVCI and VBS enabled. I include four different methods of code execution in a hardened environment. [[Information Here](#code-execution-methods)]
 
+This only requires a virtual r/w prim! No need to search for a physical r/w prim like the dell bios driver. 
+
 # Restrictions:
 
 This can run as medium integrity if your driver exploit can leak the EPROCESS structure. If this is not doable, then this must run as high integrity so SEDEBUG privilege can be enabled. If you need this to run as medium integrity and you cannot leak this structure, find your own memory leak. 
 
-This takes kernel memory r/w prim and will use useful attacker functions. This is not for a physical memory r/w prim as you would find in a DMA (direct memory access) device, instead this is for driver vulns. 
+This takes kernel memory r/w prim and will use useful attacker functions. This is not for a physical memory r/w prim as you would find in a DMA (direct memory access) device, instead this is for virtual prims from different driver vulns. 
 
 Please create an issue! Would not reccomend using without having a kernel debugger available. 
 
