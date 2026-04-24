@@ -17,16 +17,11 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 
 # Kernel Code Execution features 
 
-* dummy: Creates a small rop chain that simply returns thread after it finishes. Can edit this as much as possible.
-blocked by shadow stack (if enabled!) 
+* dummy: Creates a small rop chain that simply returns after it finishes. Edit away!
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
-blocked by HLAT and intel VT-rp(if enabled! most likely not) 
 * unfreeze pid: same but psresumeprocess.
-blocked by HLAT (if enabled! most likely not)
-* cop/jop chain -> requires 3d party driver (wip)
-* kernel callback -> requires 3d party driver (wip).
-blocked by HLAT
-
+* cop/jop chain (wip), simply return. Edit Away
+* kernel callback (wip), ensures an exe cannot be launched. 
 
 # Data only features
 
