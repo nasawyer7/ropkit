@@ -76,8 +76,7 @@ To successfully use the dynamic offsets, you need some dll's included in useful.
 
 # Callbacks and Jop chain
 
-My jop chain requires both an nvidia driver and an old procmon driver to function. These are included in the directory useful. 
-
+My jop chain requires both an nvidia driver and an old procmon driver to function. The drivers are incldued in the release folder. 
 
 # most useful resources:
 This was made by combining other people's research together into an easy to use project. 
