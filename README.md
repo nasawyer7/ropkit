@@ -20,7 +20,7 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * dummy: Creates a small rop chain that simply returns after it finishes. Edit away!
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 * unfreeze pid: same but psresumeprocess.
-* cop/jop chain (wip), simply return. Edit Away
+* jfreeze pid: jop chain to freeze a pid. 
 * kernel callback (wip), ensures an exe cannot be launched. 
 
 # Data only features
@@ -35,7 +35,7 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 
 # Code execution methods
 
-There are four main methods of executing code in the kernel on windows that I am aware of. I implement two of them. Here is a quick overview of their downsides:
+There are four main methods of executing code in the kernel on windows that I am aware of. I implement three of them. Here is a quick overview of their downsides:
 
 | Method          | Blocked by       | Requires                                       |
 | --------------- | ---------------- | ---------------------------------------------- |
@@ -49,8 +49,7 @@ There are four main methods of executing code in the kernel on windows that I am
 WIP. 
 
 Yet to implement:
-* callback hijacking
-* cop/jop chain
+* callback hijacking for a keylogger
 
 
 This can remove PPL, but does not bypass Credential Guard. That requires physical memory r/w, not just a kernel r/w. 
@@ -75,6 +74,10 @@ The current version uses the unsigned Vulnerable Driver used in .sys. If you sim
 
 To successfully use the dynamic offsets, you need some dll's included in useful. These are windows sdk dll's, you can provide new copies as well. 
 
+# Callbacks and Jop chain
+
+My jop chain requires both an nvidia driver and an old procmon driver to function. These are included in the directory useful. 
+
 
 # most useful resources:
 This was made by combining other people's research together into an easy to use project. 
@@ -87,6 +90,7 @@ Vergilius project for initial offsets: https://www.vergiliusproject.com/kernels/
 
 Connor mgcar rop kit setup: https://connormcgarr.github.io/hvci/
 
+jop ideas: https://www.offsec.com/blog/bypassing-intel-cet-with-counterfeit-objects/ 
 
 kernel callback method: https://github.com/worawit/malk
 
