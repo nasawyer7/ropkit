@@ -150,6 +150,7 @@
     <ClCompile Include="dummythread.cpp" />
     <ClCompile Include="eprocess.cpp" />
     <ClCompile Include="firstrop.cpp" />
+    <ClCompile Include="jop.cpp" />
     <ClCompile Include="remap.cpp" />
     <ClCompile Include="ropkit.cpp" />
     <ClCompile Include="thread.cpp" />
@@ -159,6 +160,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GadgetEngine.h" />
+    <ClInclude Include="jop.h" />
     <ClInclude Include="global.h" />
     <ClInclude Include="ntdll.h" />
     <ClInclude Include="eprocess.h" />

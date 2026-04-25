@@ -125,6 +125,21 @@ typedef struct _SYSTEM_HANDLE_INFORMATION
     SYSTEM_HANDLE Handles[1];
 } SYSTEM_HANDLE_INFORMATION, * PSYSTEM_HANDLE_INFORMATION;
 
+
+typedef struct _SH_TABLE_ENTRY {
+    USHORT UniqueProcessId, CreatorBackTraceIndex;
+    UCHAR ObjectTypeIndex, HandleAttributes;
+    USHORT HandleValue; PVOID Object; ULONG GrantedAccess;
+} SH_TABLE_ENTRY;
+
+typedef struct _SH_INFORMATION {
+    ULONG NumberOfHandles;
+    SH_TABLE_ENTRY Handles[1];
+} SH_INFORMATION;
+
+typedef NTSTATUS(NTAPI* pNtQuerySystemInformation)(ULONG, PVOID, ULONG, PULONG);
+
+
 // Prototype for ntdll!NtQuerySystemInformation
 //and added this one for ninformationfile. 
 typedef NTSTATUS(NTAPI* pNtSetQuotaInformationFile)(HANDLE, PVOID, PVOID, ULONG);

