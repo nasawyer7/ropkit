@@ -17,7 +17,7 @@ int main(int argc, char** argv) {
 
 
 
-    
+
 
     UINT64 eprocesslocation = driver.GetEPROCESS();
     if (eprocesslocation == 0)
@@ -133,7 +133,7 @@ int main(int argc, char** argv) {
         UnfreezeProcess(driver, pid, offsets);
     }
     else if (mode == "jop") { //this one spawns a zombie process, so i need this. dont do this on a network drive!
-        argv[1] = (char*)"bot"; 
+        argv[1] = (char*)"bot";
         driver.CleanUp();
         _execv(argv[0], argv);
     }
@@ -141,6 +141,9 @@ int main(int argc, char** argv) {
         DWORD pid = stoi(argv[2]);
         UINT64 eprocess = getprocessbypid(driver, pid, offsets);
         setupjop(driver, offsets, eprocess);
+    }
+    else if (mode == "key") {
+        RunHardwareDkomMonitor(driver, offsets);
     }
 
 

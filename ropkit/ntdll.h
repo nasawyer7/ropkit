@@ -3,6 +3,45 @@
 #include <Windows.h>
 #include <Psapi.h>
 
+#ifndef NTSTATUS
+typedef LONG NTSTATUS;
+#endif
+
+#ifndef DIRECTORY_QUERY
+#define DIRECTORY_QUERY 0x0001
+#endif
+
+#ifndef OBJ_CASE_INSENSITIVE
+#define OBJ_CASE_INSENSITIVE 0x00000040L
+#endif
+
+typedef struct _UNICODE_STRING {
+    USHORT Length;
+    USHORT MaximumLength;
+    PWSTR  Buffer;
+} UNICODE_STRING, * PUNICODE_STRING;
+
+typedef struct _OBJECT_ATTRIBUTES {
+    ULONG Length;
+    HANDLE RootDirectory;
+    PUNICODE_STRING ObjectName;
+    ULONG Attributes;
+    PVOID SecurityDescriptor;
+    PVOID SecurityQualityOfService;
+} OBJECT_ATTRIBUTES, * POBJECT_ATTRIBUTES;
+
+#ifndef InitializeObjectAttributes
+#define InitializeObjectAttributes( p, n, a, r, s ) { \
+    (p)->Length = sizeof( OBJECT_ATTRIBUTES );          \
+    (p)->RootDirectory = r;                             \
+    (p)->Attributes = a;                                \
+    (p)->ObjectName = n;                                \
+    (p)->SecurityDescriptor = s;                        \
+    (p)->SecurityQualityOfService = NULL;               \
+    }
+#endif
+
+
 typedef enum _SYSTEM_INFORMATION_CLASS
 {
     SystemBasicInformation,
@@ -125,7 +164,6 @@ typedef struct _SYSTEM_HANDLE_INFORMATION
     SYSTEM_HANDLE Handles[1];
 } SYSTEM_HANDLE_INFORMATION, * PSYSTEM_HANDLE_INFORMATION;
 
-
 typedef struct _SH_TABLE_ENTRY {
     USHORT UniqueProcessId, CreatorBackTraceIndex;
     UCHAR ObjectTypeIndex, HandleAttributes;
@@ -138,10 +176,6 @@ typedef struct _SH_INFORMATION {
 } SH_INFORMATION;
 
 typedef NTSTATUS(NTAPI* pNtQuerySystemInformation)(ULONG, PVOID, ULONG, PULONG);
-
-
-// Prototype for ntdll!NtQuerySystemInformation
-//and added this one for ninformationfile. 
 typedef NTSTATUS(NTAPI* pNtSetQuotaInformationFile)(HANDLE, PVOID, PVOID, ULONG);
-
 typedef NTSTATUS(WINAPI* NtQuerySystemInformation_t)(SYSTEM_INFORMATION_CLASS SystemInformationClass, PVOID SystemInformation, ULONG SystemInformationLength, PULONG ReturnLength);
+typedef NTSTATUS(NTAPI* PNtOpenDirectoryObject)(PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES);

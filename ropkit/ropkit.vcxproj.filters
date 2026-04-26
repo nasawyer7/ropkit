@@ -57,6 +57,9 @@
     <ClCompile Include="jop.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="keys.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="global.h">
@@ -87,6 +90,9 @@
       <Filter>Header Files\thread</Filter>
     </ClInclude>
     <ClInclude Include="jop.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="keys.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

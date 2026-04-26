@@ -77,6 +77,7 @@ bool initoffset(VulnerableDriver &driver, kerneloffsets & offsets, bool rop) {
     RESOLVE_SYM("PsResumeProcess", PsResumeProcess);
     RESOLVE_SYM("ZwTerminateThread", ZwTerminateThreadOffset);
     RESOLVE_SYM("MiGetPteAddress", MiGetPteAddress);
+    RESOLVE_SYM("PsLoadedModuleList", PsLoadedModuleList);
 
 
     HMODULE ntdll = GetModuleHandleA("ntdll.dll");
