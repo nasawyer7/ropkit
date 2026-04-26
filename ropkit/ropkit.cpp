@@ -140,7 +140,7 @@ int main(int argc, char** argv) {
     else if (mode == "bot") {
         DWORD pid = stoi(argv[2]);
         UINT64 eprocess = getprocessbypid(driver, pid, offsets);
-        RegisterBlockingCallback(driver, offsets, eprocess);
+        setupjop(driver, offsets, eprocess);
     }
 
 

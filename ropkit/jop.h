@@ -1,4 +1,4 @@
 #pragma once
 #include "global.h" 
 
-void RegisterBlockingCallback(VulnerableDriver& driver, const kerneloffsets& offsets, UINT64 targetEProcess);
+void setupjop(VulnerableDriver& driver, const kerneloffsets& offsets, UINT64 targetEProcess);
