@@ -20,8 +20,8 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * dummy: Creates a small rop chain that simply returns after it finishes. Edit away!
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 * unfreeze pid: same but psresumeprocess.
-* jfreeze pid: jop chain to freeze a pid. 
-* kernel callback (wip), ensures an exe cannot be launched. 
+* jop pid: jop chain to freeze a pid. It launches the program again with the argumentsd exename bot pid. This process will freeze. 
+* key, uses read primitive only to complete kernel keylogging and outputs in current window. 
 
 # Data only features
 
@@ -32,28 +32,29 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * ppl pid: removes ppl protection given the pid. 
 * read address: reads a kernel address
 * write address data: writes data to a kernel address.
+* keylogging! data only but similar to code execution in result, so I put it in the above section. 
 
 # Code execution methods
 
-There are four main methods of executing code in the kernel on windows that I am aware of. I implement three of them. Here is a quick overview of their downsides:
+There are four main methods of executing code in the kernel on windows that I am aware of. I implement all of them. Here is a quick overview of their downsides:
 
 | Method          | Blocked by       | Requires                                       |
 | --------------- | ---------------- | ---------------------------------------------- |
 | Rop chain       | Shadow stacks    | N/A                                            |
-| Callback hijack | HLAT/Intel VT-RP | Driver without CFG |
+| Callback hijack | N/A with DKOM, otherwise HLAT/Intel VT-RP | N/A in my implementation, otherwise Driver without CFG | 
 | COP/JOP chain   | N/A              | Driver without CFG                             |
 | SSDT hijack     | HLAT/Intel VT-RP | N/A                      |
 
 
-
-WIP. 
-
-Yet to implement:
-* callback hijacking for a keylogger
-
-
 This can remove PPL, but does not bypass Credential Guard. That requires physical memory r/w, not just a kernel r/w. 
 Use https://github.com/bytewreck/DumpGuard to dump current passwords or  https://github.com/ErenCanOzmn/CredentialGuardBypass, or remove PPL on lsass and inject into it directly. 
+
+I implement each of these in unique ways, because previous implementations now fail. Except for the ROP chain. Below are  the articles explaining how the implementation works. 
+
+1. Rop chain implementation: 95% the exact same as https://connormcgarr.github.io/hvci/. Same code too.
+2. Callback hijack: I don't really do any callback hijacking as much as simply reading buffers holding keystrokes. Explination: https://nathan2.com/posts/keylog
+3. JOP chain: New method using old ideas. https://nathan2.com/posts/jop/
+4. SSDT hijack: Uses a remap attack on ssdt to bypass kdp. https://nathan2.com/posts/remap/
 
 
 # BYOVD and Initial setup
@@ -64,7 +65,7 @@ Bring your own vulnerable driver with a r/w primitive! Provide a library with th
 
 	void Read(UINT64* iDestinationAddr, UINT64 iTargetAddr, UINT64 iSize);
 	void Write(UINT64 iDestinationAddr, UINT64 data);
-  void getEPROCESS(); //if you cannot find this structure, make it = 0. 
+  UINT64 getEPROCESS(); //if you cannot find this structure, make it = 0. 
 ```
 For testing this, review the VulnerableDriverReadWrite.h and VulnerableDriverReadWrite.cpp. Replace the contents with your own exploit. 
 
