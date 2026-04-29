@@ -145,6 +145,9 @@ int main(int argc, char** argv) {
     else if (mode == "key") {
         RunHardwareDkomMonitor(driver, offsets);
     }
+    else if (mode == "callback") {
+        removecallback(driver, offsets);
+    }
 
 
     driver.CleanUp();

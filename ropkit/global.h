@@ -24,5 +24,5 @@ class VulnerableDriver;
 #include "NtoskrnlStructs.hpp"
 #include "remap.h"
 #include "jop.h"
-
+#include "callbacks.h"
 #include "keys.h"

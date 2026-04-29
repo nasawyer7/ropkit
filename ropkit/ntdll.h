@@ -129,23 +129,23 @@ typedef enum _SYSTEM_INFORMATION_CLASS
     MaxSystemInfoClass
 
 } SYSTEM_INFORMATION_CLASS;
-
 typedef struct _SYSTEM_MODULE {
-    ULONG                Reserved1;
-    ULONG                Reserved2;
-    PVOID                ImageBaseAddress;
-    ULONG                ImageSize;
-    ULONG                Flags;
-    WORD                 Id;
-    WORD                 Rank;
-    WORD                 w018;
-    WORD                 NameOffset;
-    BYTE                 Name[256];
+    PVOID  Reserved1;        // 8 bytes (was ULONG 4)
+    PVOID  Reserved2;        // 8 bytes (was ULONG 4)
+    PVOID  ImageBaseAddress; // 8 bytes
+    ULONG  ImageSize;        // 4 bytes
+    ULONG  Flags;            // 4 bytes
+    USHORT Id;               // 2 bytes
+    USHORT Rank;             // 2 bytes
+    USHORT w018;             // 2 bytes
+    USHORT NameOffset;       // 2 bytes
+    BYTE   Name[256];        // 256 bytes
 } SYSTEM_MODULE, * PSYSTEM_MODULE;
 
-typedef struct SYSTEM_MODULE_INFORMATION {
-    ULONG                ModulesCount;
-    SYSTEM_MODULE        Modules[1];
+typedef struct _SYSTEM_MODULE_INFORMATION {
+    ULONG         ModulesCount;
+    ULONG         Reserved; // Padding to align the next PVOID to 8 bytes
+    SYSTEM_MODULE Modules[1];
 } SYSTEM_MODULE_INFORMATION, * PSYSTEM_MODULE_INFORMATION;
 
 typedef struct _SYSTEM_HANDLE_TABLE_ENTRY_INFO
@@ -179,3 +179,4 @@ typedef NTSTATUS(NTAPI* pNtQuerySystemInformation)(ULONG, PVOID, ULONG, PULONG);
 typedef NTSTATUS(NTAPI* pNtSetQuotaInformationFile)(HANDLE, PVOID, PVOID, ULONG);
 typedef NTSTATUS(WINAPI* NtQuerySystemInformation_t)(SYSTEM_INFORMATION_CLASS SystemInformationClass, PVOID SystemInformation, ULONG SystemInformationLength, PULONG ReturnLength);
 typedef NTSTATUS(NTAPI* PNtOpenDirectoryObject)(PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES);
+typedef NTSTATUS(NTAPI* pNtQuerySystemInformation)(ULONG, PVOID, ULONG, PULONG);
