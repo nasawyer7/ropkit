@@ -32,7 +32,8 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * ppl pid: removes ppl protection given the pid. 
 * read address: reads a kernel address
 * write address data: writes data to a kernel address.
-* keylogging! data only but similar to code execution in result, so I put it in the above section. 
+* keylogging! data only but similar to code execution in result, so I put it in the above section.
+* callback : removes callbacks from edr's. 
 
 # Code execution methods
 
@@ -78,6 +79,8 @@ To successfully use the dynamic offsets, you need some dll's included in useful.
 # Callbacks and Jop chain
 
 My jop chain requires both an nvidia driver and an old procmon driver to function. The drivers are incldued in the release folder. 
+
+I also remove callbacks from edrs, but that is a EDR blinding technique. 
 
 # most useful resources:
 This was made by combining other people's research together into an easy to use project. 
