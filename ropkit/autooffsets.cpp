@@ -22,21 +22,18 @@
 bool initoffset(VulnerableDriver &driver, kerneloffsets & offsets, bool rop) {
     printf("[*] Initializing Dynamic Offset Engine...\n");
 
-    ntstructs::NtoskrnlStructWalker w;
-    w.Initialize();
 
-    SymbolContext ctx{};
-    InitializeSymbols(kDefaultNtosPath, GetSymbolPath(), ctx);
     ImageMapping img{};
     if (!MapImageFile(kDefaultNtosPath, img)) return false;
 
-    auto ResolveField = [&](const char* structName, const char* fieldName, ULONG64& target) -> bool {
-        auto field = w.GetField(structName, fieldName);
-        if (field) { target = field->offset; return true; }
-        return false;
-        };
+
 
     if (rop) {
+        printf("Initializating rop gadget finder...\n");
+        if (offsets.GADGET_ret) {
+            printf("already initialized.\n");
+            return true;
+        }
         auto GetGadget = [&](const std::string& query, ULONG64& target, bool needRet) {
             auto hits = FindGadgetByText(img, query, needRet);
             if (!hits.empty()) {
@@ -52,6 +49,17 @@ bool initoffset(VulnerableDriver &driver, kerneloffsets & offsets, bool rop) {
         GetGadget("ret", offsets.GADGET_ret, false);
         return true;
     }
+    ntstructs::NtoskrnlStructWalker w;
+    w.Initialize();
+
+    SymbolContext ctx{};
+    InitializeSymbols(kDefaultNtosPath, GetSymbolPath(), ctx);
+
+    auto ResolveField = [&](const char* structName, const char* fieldName, ULONG64& target) -> bool {
+        auto field = w.GetField(structName, fieldName);
+        if (field) { target = field->offset; return true; }
+        return false;
+        };
 
 
 

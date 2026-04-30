@@ -57,7 +57,7 @@ int main(int argc, char** argv) {
 
         string mode = argv[1];
         if (mode == "dummy") {
-
+            printf("Entering rop chain creation, spawning dummy thread.\n");
             HANDLE getthreadHandle = createdummyThread();
             initoffset(driver, offsets, true); //if someone ever makes this faster make sure u add sleep (1000) here so the thread can suspend
 
@@ -190,5 +190,6 @@ void displayhelp() {
     printf(" read address. reads an address. \n");
     printf(" write address value. what do u think.\n");
     printf(" exit. Exits, required for interactive mode if your exploit requires cleanup.\n  ");
-    printf(" help. Displays this message. \n  ");
+    printf(" help. Displays this message. \n");
+    printf("############################################################\n");
 }
