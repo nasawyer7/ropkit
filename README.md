@@ -13,7 +13,9 @@ This can run as medium integrity if your driver exploit can leak the EPROCESS st
 
 This takes kernel memory r/w prim and will use useful attacker functions. This is not for a physical memory r/w prim as you would find in a DMA (direct memory access) device, instead this is for virtual prims from different driver vulns. 
 
-Please create an issue! Would not reccomend using without having a kernel debugger available. 
+Please create an issue! This should not blue screen your computer and there are safety checks. 
+
+Run in interactive mode without any cli arguments, or use cli arguments. 
 
 # Kernel Code Execution features 
 
@@ -21,7 +23,6 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 * unfreeze pid: same but psresumeprocess.
 * jop pid: jop chain to freeze a pid. It launches the program again with the argumentsd exename bot pid. This process will freeze. 
-* key, uses read primitive only to complete kernel keylogging and outputs in current window. 
 
 # Data only features
 
@@ -32,8 +33,9 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * ppl pid: removes ppl protection given the pid. 
 * read address: reads a kernel address
 * write address data: writes data to a kernel address.
-* keylogging! data only but similar to code execution in result, so I put it in the above section.
-* callback : removes callbacks from edr's. 
+* key: data only but similar to code execution in result, so I put it in the above section.
+* callback : removes callbacks from edr's.
+
 
 # Code execution methods
 
@@ -53,7 +55,7 @@ Use https://github.com/bytewreck/DumpGuard to dump current passwords or  https:/
 I implement each of these in unique ways, because previous implementations now fail. Except for the ROP chain. Below are  the articles explaining how the implementation works. 
 
 1. Rop chain implementation: 95% the exact same as https://connormcgarr.github.io/hvci/. Same code too.
-2. Callback hijack: I don't really do any callback hijacking as much as simply reading buffers holding keystrokes. Works for legacy style keyboards that proxmox uses. 
+2. Callback hijack: I don't really do any callback hijacking as much as simply reading buffers holding keystrokes. Works for legacy style keyboards that proxmox uses. A user can also remove the callbacks on EDR's. 
 3. JOP chain: New method using old ideas. https://nathan2.com/posts/jop/
 4. SSDT hijack: Uses a remap attack on ssdt to bypass kdp. https://nathan2.com/posts/remap/
 
@@ -98,6 +100,8 @@ jop ideas: https://www.offsec.com/blog/bypassing-intel-cet-with-counterfeit-obje
 kernel callback method: https://github.com/worawit/malk
 
 kernel callback explination: https://datafarm-cybersecurity.medium.com/code-execution-against-windows-hvci-f617570e9df0
+
+Basic callback explinations: https://medium.com/@VL1729_JustAT3ch/removing-process-creation-kernel-callbacks-c5636f5c849f
 
 This was built using my friend's https://github.com/Kalagious/VulnerableDriver and https://github.com/Kalagious/VulnerableDriverReadWrite library. 
 
