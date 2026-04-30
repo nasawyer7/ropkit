@@ -15,6 +15,8 @@ This takes kernel memory r/w prim and will use useful attacker functions. This i
 
 Please create an issue! This should not blue screen your computer and there are safety checks. 
 
+Run in interactive mode without any cli arguments, or use cli arguments. 
+
 # Kernel Code Execution features 
 
 * dummy: Creates a small rop chain that simply returns after it finishes. Edit away!
@@ -98,6 +100,8 @@ jop ideas: https://www.offsec.com/blog/bypassing-intel-cet-with-counterfeit-obje
 kernel callback method: https://github.com/worawit/malk
 
 kernel callback explination: https://datafarm-cybersecurity.medium.com/code-execution-against-windows-hvci-f617570e9df0
+
+Basic callback explinations: https://medium.com/@VL1729_JustAT3ch/removing-process-creation-kernel-callbacks-c5636f5c849f
 
 This was built using my friend's https://github.com/Kalagious/VulnerableDriver and https://github.com/Kalagious/VulnerableDriverReadWrite library. 
 
