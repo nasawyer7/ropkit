@@ -13,7 +13,7 @@ This can run as medium integrity if your driver exploit can leak the EPROCESS st
 
 This takes kernel memory r/w prim and will use useful attacker functions. This is not for a physical memory r/w prim as you would find in a DMA (direct memory access) device, instead this is for virtual prims from different driver vulns. 
 
-Please create an issue! Would not reccomend using without having a kernel debugger available. 
+Please create an issue! This should not blue screen your computer and there are safety checks. 
 
 # Kernel Code Execution features 
 
@@ -21,7 +21,6 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 * unfreeze pid: same but psresumeprocess.
 * jop pid: jop chain to freeze a pid. It launches the program again with the argumentsd exename bot pid. This process will freeze. 
-* key, uses read primitive only to complete kernel keylogging and outputs in current window. 
 
 # Data only features
 
@@ -32,8 +31,9 @@ Please create an issue! Would not reccomend using without having a kernel debugg
 * ppl pid: removes ppl protection given the pid. 
 * read address: reads a kernel address
 * write address data: writes data to a kernel address.
-* keylogging! data only but similar to code execution in result, so I put it in the above section.
-* callback : removes callbacks from edr's. 
+* key: data only but similar to code execution in result, so I put it in the above section.
+* callback : removes callbacks from edr's.
+
 
 # Code execution methods
 
