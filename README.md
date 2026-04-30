@@ -53,7 +53,7 @@ Use https://github.com/bytewreck/DumpGuard to dump current passwords or  https:/
 I implement each of these in unique ways, because previous implementations now fail. Except for the ROP chain. Below are  the articles explaining how the implementation works. 
 
 1. Rop chain implementation: 95% the exact same as https://connormcgarr.github.io/hvci/. Same code too.
-2. Callback hijack: I don't really do any callback hijacking as much as simply reading buffers holding keystrokes. Works for legacy style keyboards that proxmox uses. 
+2. Callback hijack: I don't really do any callback hijacking as much as simply reading buffers holding keystrokes. Works for legacy style keyboards that proxmox uses. A user can also remove the callbacks on EDR's. 
 3. JOP chain: New method using old ideas. https://nathan2.com/posts/jop/
 4. SSDT hijack: Uses a remap attack on ssdt to bypass kdp. https://nathan2.com/posts/remap/
 
