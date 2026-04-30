@@ -2,6 +2,7 @@
 #include "global.h"
 
 #define IOCTL_GET_FIRST_EPROCESS CTL_CODE(FILE_DEVICE_UNKNOWN, 0x800, METHOD_BUFFERED, FILE_ANY_ACCESS)
+bool IsValidKernelPointer(UINT64 address);
 
 
 class VulnerableDriver {

@@ -79,6 +79,11 @@ bool initoffset(VulnerableDriver &driver, kerneloffsets & offsets, bool rop) {
     RESOLVE_SYM("MiGetPteAddress", MiGetPteAddress);
     RESOLVE_SYM("PsLoadedModuleList", PsLoadedModuleList);
     RESOLVE_SYM("PspCreateProcessNotifyRoutine", PspCreateProcessNotifyRoutine);
+    RESOLVE_SYM("PspCreateThreadNotifyRoutine", PspCreateThreadNotifyRoutine);
+    RESOLVE_SYM("PspLoadImageNotifyRoutine", PspLoadImageNotifyRoutine);
+    RESOLVE_SYM("KeBugCheckCallbackListHead", KeBugCheckCallbackListHead);
+    RESOLVE_SYM("IopNotifyShutdownQueueHead", IopNotifyShutdownQueueHead);
+    RESOLVE_SYM("EtwTiLogReadWriteVm", EtwTiLogReadWriteVm);
 
 
     HMODULE ntdll = GetModuleHandleA("ntdll.dll");

@@ -28,6 +28,13 @@ struct kerneloffsets {
 	UINT64 PsSetCreateProcessNotifyRoutine;
 	UINT64 PspCreateProcessNotifyRoutine;
 	UINT64 PsLoadedModuleList;
+	UINT64 PspCreateThreadNotifyRoutine;
+	UINT64 PspLoadImageNotifyRoutine;
+	UINT64 ObpRegisterCallbackListHead;
+	UINT64 KeBugCheckCallbackListHead;
+	UINT64 IopNotifyShutdownQueueHead;
+	UINT64 FltRegisterFilter; 
+	UINT64 EtwTiLogReadWriteVm;
 
 	UINT32 Syscall_NtSetQuotaInformationFile;
 

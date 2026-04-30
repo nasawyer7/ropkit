@@ -8,9 +8,7 @@ void CustomInitUnicodeString(PUNICODE_STRING DestinationString, PCWSTR SourceStr
     DestinationString->Buffer = (PWSTR)SourceString;
 }
 
-bool IsValidKernelPointer(UINT64 address) {
-    return (address > 0xFFFF800000000000ull && address < 0xFFFFFFFFFFFFFFF0ull);
-}
+
 
 
 
@@ -138,7 +136,7 @@ void RunHardwareDkomMonitor(VulnerableDriver& driver, const kerneloffsets& offse
     UINT64 last = data;
     while (true) {
         driver.Read(&data, ext + 0x370, 8);
-        if (data != last && IsValidKernelPointer(data)) {
+        if (data != last) {
             while (last != data) {
                 UINT64 chunk = 0;
                 driver.Read(&chunk, last, 8);

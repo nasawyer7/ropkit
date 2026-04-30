@@ -1,4 +1,8 @@
 #include "VulnerableDriverReadWrite.h"
+bool IsValidKernelPointer(UINT64 address) {
+	return (address > 0xFFFF800000000000ull && address < 0xFFFFFFFFFFFFFFF0ull);
+}
+
 
 
 void VulnerableDriver::EnablePrimitives() {
@@ -23,6 +27,13 @@ void VulnerableDriver::Read(UINT64* iDestinationAddr, UINT64 iTargetAddr, UINT64
 	if (!primitivesEnabled) {
 		std::cout << " [-] Primitives not enabled yet!" << std::endl;
 		return;
+	}
+	if (!IsValidKernelPointer(iTargetAddr)) {
+		printf("STOPPED\n The next read will bluescreen. \n Sorry, you will have to read my code to fix this. \n");
+		VulnerableDriver vd;
+		vd.CleanUp();
+		std::exit(0);
+
 	}
 
 	char* buffer = new char[0x200];
