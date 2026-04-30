@@ -20,6 +20,12 @@
 #pragma comment(lib, "dbghelp.lib")
 #pragma comment(lib, "version.lib")
 
+/*
+THIS IS NOT MY CODE!!!!!
+
+Tbhis is Juan Sacco's Code. HE is a better programmer than me. 
+*/
+
 struct ExpectedSymbol {
     std::string typeAndName;
     std::string contextStruct;

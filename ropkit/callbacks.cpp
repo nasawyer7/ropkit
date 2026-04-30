@@ -174,12 +174,12 @@ UINT64 removecallback(VulnerableDriver& driver, const kerneloffsets& offsets) {
 	else if (choice == 4) {
 		printf("Listing all callbacks for KeRegisterBugCheckCallback: \n");
 		notifylist = offsets.NTOSKRNLbase + offsets.KeBugCheckCallbackListHead;
-		ParseLinkedListCallbacks(driver, notifylist, driverlist); 
+		ParseLinkedListCallbacks(driver, notifylist, driverlist);
 	}
 	else if (choice == 5) {
 		printf("Listing all callbacks for IopNotifyShutdownQueueHead: \n");
 		notifylist = offsets.NTOSKRNLbase + offsets.IopNotifyShutdownQueueHead;
-		ParseLinkedListCallbacks(driver, notifylist, driverlist); 
+		ParseLinkedListCallbacks(driver, notifylist, driverlist);
 	}
 	else {
 		printf("choice not in here, giving up. \n");

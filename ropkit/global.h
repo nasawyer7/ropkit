@@ -26,3 +26,4 @@ class VulnerableDriver;
 #include "jop.h"
 #include "callbacks.h"
 #include "keys.h"
+#include "dsedisable.h"

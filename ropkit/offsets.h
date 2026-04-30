@@ -18,6 +18,8 @@ struct kerneloffsets {
 	UINT64 KT_StackBase;
 	UINT64 MI_PageLists;
 
+	UINT64 ObjectTypeCallbackList;
+
 	UINT64 KiApcInterruptBase;
 	UINT64 ZwTerminateThreadOffset;
 	UINT64 PsInitialSystemProcess;
@@ -30,11 +32,14 @@ struct kerneloffsets {
 	UINT64 PsLoadedModuleList;
 	UINT64 PspCreateThreadNotifyRoutine;
 	UINT64 PspLoadImageNotifyRoutine;
-	UINT64 ObpRegisterCallbackListHead;
+	UINT64 PsProcessType;
 	UINT64 KeBugCheckCallbackListHead;
 	UINT64 IopNotifyShutdownQueueHead;
-	UINT64 FltRegisterFilter; 
+	UINT64 ObpList;
 	UINT64 EtwTiLogReadWriteVm;
+	UINT64 FltpFilterListHead;
+
+	UINT64 g_CiOptions;
 
 	UINT32 Syscall_NtSetQuotaInformationFile;
 
@@ -48,5 +53,5 @@ struct kerneloffsets {
 	UINT64 GADGET_jmp_rax;
 	UINT64 GADGET_ret;
 };
-bool initoffset(VulnerableDriver& driver, kerneloffsets& offsets, bool rop);
+bool initoffset(VulnerableDriver& driver, kerneloffsets& offsets, int other);
 

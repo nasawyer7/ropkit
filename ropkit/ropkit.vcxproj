@@ -148,6 +148,7 @@
     <ClCompile Include="autooffsets.cpp" />
     <ClCompile Include="callbacks.cpp" />
     <ClCompile Include="createdummythread.h" />
+    <ClCompile Include="dsedisable.cpp" />
     <ClCompile Include="dummythread.cpp" />
     <ClCompile Include="eprocess.cpp" />
     <ClCompile Include="firstrop.cpp" />
@@ -162,6 +163,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="callbacks.h" />
+    <ClInclude Include="dsedisable.h" />
     <ClInclude Include="GadgetEngine.h" />
     <ClInclude Include="keys.h" />
     <ClInclude Include="jop.h" />
