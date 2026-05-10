@@ -47,6 +47,20 @@ void Kit::FreezeProcess(UINT64 pid) {
 }
 ```
 
+# Running the JOP chain
+
+Simple copy and paste powershell commands to start all of the necessary drivers for the jop chain. 
+
+Download procmon from here: https://process-monitor.en.uptodown.com/windows/download/85462726 
+
+The .sys for the nvidia driver and procmon driver are included in releases. They can be downloaded from there instead as well, and created with sc.exe. 
+```
+C:\users\CHANGETOURUSER\Downloads\process-monitor-3-92\Procmon64.exe
+
+sc.exe start nvlddmkm
+stop-process -name Procmon64
+```
+
 # Adding new exploits
 This project uses OOP to pass down offsets and the vulnerable driver into all functions. 
 
