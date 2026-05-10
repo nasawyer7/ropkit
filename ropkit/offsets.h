@@ -54,3 +54,4 @@ struct kerneloffsets {
 	UINT64 GADGET_ret;
 };
 
+

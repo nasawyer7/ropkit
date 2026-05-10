@@ -154,17 +154,12 @@
     <ClCompile Include="jop.cpp" />
     <ClCompile Include="remap.cpp" />
     <ClCompile Include="ropkit.cpp" />
-    <ClCompile Include="thread.cpp" />
     <ClCompile Include="SymbolResolver.cpp" />
     <ClCompile Include="NtoskrnlStructs.cpp" />
     <ClCompile Include="VulnerableDriverReadWrite.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="callbacks.h" />
-    <ClInclude Include="dsedisable.h" />
     <ClInclude Include="GadgetEngine.h" />
-    <ClInclude Include="keys.h" />
-    <ClInclude Include="global.h" />
     <ClInclude Include="kit.h" />
     <ClInclude Include="ntdll.h" />
     <ClInclude Include="offsets.h" />

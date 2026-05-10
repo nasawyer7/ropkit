@@ -1,7 +1,6 @@
 
 #include "kit.h"
 #include "offsets.h"
-#include "global.h"
 #include <stdio.h>
 #include "NtoskrnlStructs.hpp"
 #include "GadgetEngine.h"

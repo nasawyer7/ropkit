@@ -1,8 +1,8 @@
-#include "callbacks.h"
+#include "kit.h"
 
 
 // Linked List Parser
-void ParseLinkedListCallbacks(VulnerableDriver& driver, UINT64 listHead, const std::vector<DriverInfo>& driverlist) {
+void Kit::ParseLinkedListCallbacks(UINT64 listHead, const std::vector<DriverInfo>& driverlist) {
 
     UINT64 flink = 0;
     driver.Read(&flink, listHead, 8);
@@ -105,7 +105,7 @@ std::vector<DriverInfo> initdriverinfo() {
 }
 
 //enum drivers duhh -- nah nevermind now this also removoes them
-void ParseNormalCallbacks(VulnerableDriver& driver, UINT64 callbacklist, const kerneloffsets& offsets, const std::vector<DriverInfo>& driverlist) {
+void Kit::ParseNormalCallbacks(UINT64 callbacklist, const std::vector<DriverInfo>& driverlist) {
 	UINT64 printer;
 	int amount = -1;
 	int choice;
@@ -147,7 +147,7 @@ void ParseNormalCallbacks(VulnerableDriver& driver, UINT64 callbacklist, const k
 
 
 
-UINT64 removecallback(VulnerableDriver& driver, const kerneloffsets& offsets) {
+UINT64 Kit::removecallback() {
 	std::vector<DriverInfo> driverlist = initdriverinfo();
 	//find offset at ntoskrnl to find the list
 	UINT64 notifylist;
@@ -159,27 +159,27 @@ UINT64 removecallback(VulnerableDriver& driver, const kerneloffsets& offsets) {
 	if (choice == 1) {
 		printf("Listing all callbacks for PspCreateProcessNotifyRoutine: \n");
 		notifylist = offsets.NTOSKRNLbase + offsets.PspCreateProcessNotifyRoutine;
-		ParseNormalCallbacks(driver, notifylist, offsets, driverlist);
+		ParseNormalCallbacks(notifylist, driverlist);
 	}
 	else if (choice == 2) {
 		printf("Listing all callbacks for PspCreateThreadNotifyRoutine: \n");
 		notifylist = offsets.NTOSKRNLbase + offsets.PspCreateThreadNotifyRoutine;
-		ParseNormalCallbacks(driver, notifylist, offsets, driverlist);
+		ParseNormalCallbacks(notifylist, driverlist);
 	}
 	else if (choice == 3) {
 		printf("Listing all callbacks for PspLoadImageNotifyRoutine: \n");
 		notifylist = offsets.NTOSKRNLbase + offsets.PspLoadImageNotifyRoutine;
-		ParseNormalCallbacks(driver, notifylist, offsets, driverlist);
+		ParseNormalCallbacks(notifylist, driverlist);
 	}
 	else if (choice == 4) {
 		printf("Listing all callbacks for KeRegisterBugCheckCallback: \n");
 		notifylist = offsets.NTOSKRNLbase + offsets.KeBugCheckCallbackListHead;
-		ParseLinkedListCallbacks(driver, notifylist, driverlist);
+		ParseLinkedListCallbacks(notifylist, driverlist);
 	}
 	else if (choice == 5) {
 		printf("Listing all callbacks for IopNotifyShutdownQueueHead: \n");
 		notifylist = offsets.NTOSKRNLbase + offsets.IopNotifyShutdownQueueHead;
-		ParseLinkedListCallbacks(driver, notifylist, driverlist);
+		ParseLinkedListCallbacks(notifylist, driverlist);
 	}
 	else {
 		printf("choice not in here, giving up. \n");
