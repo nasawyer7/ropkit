@@ -53,5 +53,4 @@ struct kerneloffsets {
 	UINT64 GADGET_jmp_rax;
 	UINT64 GADGET_ret;
 };
-bool initoffset(VulnerableDriver& driver, kerneloffsets& offsets, int other);
 

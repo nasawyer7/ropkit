@@ -32,7 +32,7 @@ exit:
 
 UINT64 Kit::tidfinder(DWORD tid) {//finding ethread, then looking for the tid in this process.
     DWORD mypid = GetCurrentProcessId();
-    UINT64 myprocess = getprocessbypid(driver, mypid, offsets);
+    UINT64 myprocess = getprocessbypid(mypid);
 
     UINT64 head = myprocess + offsets.EP_ThreadListHead;  //ep thread list head
     //printf("offset of ET_ThreadListEntry: %llx, ET_Ccid: %llx\n", offsets.ET_ThreadListEntry, offsets.ET_Cid);
@@ -99,7 +99,7 @@ void Kit::setuprop() {
     printf("Entering rop chain creation, spawning dummy thread.\n");
 
     HANDLE getthreadHandle = createdummyThread();
-    printf("Thread handle: %llx\n", getthreadHandle);
+    printf("Thread handle: %llx\n", (UINT64)getthreadHandle); //compiler needs to shut it idc ab no stupid warning
    
 
     DWORD tid = GetThreadId(getthreadHandle);

@@ -15,10 +15,7 @@ class VulnerableDriver;
 
 #include "ntdll.h"
 #include "offsets.h"
-#include "eprocess.h"
 #include "NtoskrnlStructs.hpp"
-#include "remap.h"
-#include "jop.h"
 #include "callbacks.h"
 #include "keys.h"
 #include "dsedisable.h"

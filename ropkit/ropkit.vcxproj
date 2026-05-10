@@ -164,13 +164,10 @@
     <ClInclude Include="dsedisable.h" />
     <ClInclude Include="GadgetEngine.h" />
     <ClInclude Include="keys.h" />
-    <ClInclude Include="jop.h" />
     <ClInclude Include="global.h" />
     <ClInclude Include="kit.h" />
     <ClInclude Include="ntdll.h" />
-    <ClInclude Include="eprocess.h" />
     <ClInclude Include="offsets.h" />
-    <ClInclude Include="remap.h" />
     <ClInclude Include="VulnerableDriverReadWrite.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
