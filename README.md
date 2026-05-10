@@ -76,7 +76,7 @@ This project makes it extremely easy to setup other methods of code execution. R
 
 The current version uses the unsigned Vulnerable Driver used in .sys. If you simply want to set this up and run this project as is, start that driver with sc.exe and compile this framework. 
 
-To successfully use the dynamic offsets, you need some dll's included in useful. These are windows sdk dll's, you can provide new copies as well. 
+To successfully use the dynamic offsets, you need some dll's included in the release. These are windows sdk dll's, you can provide new copies as well. 
 
 # Callbacks and Jop chain
 
