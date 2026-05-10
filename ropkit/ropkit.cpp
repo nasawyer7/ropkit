@@ -7,8 +7,7 @@ Kit* ExploitKit = nullptr;
 
 int main(int argc, char** argv) {
     VulnerableDriver driver;
-    ExploitKit = new Kit();
-    ExploitKit->driver = new VulnerableDriver();
+    ExploitKit = new Kit(driver);
 
     kerneloffsets offsets = { 0 };
 
