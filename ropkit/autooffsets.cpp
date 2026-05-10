@@ -53,7 +53,7 @@ bool initoffset(VulnerableDriver& driver, kerneloffsets& offsets, int other) {
         return true;
     }
 
-    if (other == 0) {
+    if (other == 0) { //init cidll
         if (offsets.g_CiOptions) {
             printf("DSE already initialized.\n");
             return true;

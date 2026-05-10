@@ -3,14 +3,20 @@
 #include "global.h"
 using namespace std;
 void displayhelp();
+Kit* ExploitKit = nullptr;
 
 int main(int argc, char** argv) {
     VulnerableDriver driver;
+    ExploitKit = new Kit();
+    ExploitKit->driver = new VulnerableDriver();
 
     kerneloffsets offsets = { 0 };
+
     driver.EnablePrimitives();
+
     bool interactive = (argc < 2);
-    if (!initoffset(driver, offsets, 44)) {
+
+    if (!ExploitKit->InitBase()) {
         printf("offsets init failed, likely missing the attached dlls.\n");
         return 1;
     }

@@ -10,8 +10,6 @@
 
 #pragma comment(lib, "psapi.lib")
 #pragma comment(lib, "FltLib.lib")
-
-
 class VulnerableDriver;
 #include "VulnerableDriverReadWrite.h"
 #include "createdummythread.h"
@@ -27,3 +25,4 @@ class VulnerableDriver;
 #include "callbacks.h"
 #include "keys.h"
 #include "dsedisable.h"
+#include "kit.h"
