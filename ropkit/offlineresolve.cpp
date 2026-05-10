@@ -238,9 +238,79 @@ void Kit::ResolveInternalCustomOffset(const ImageMapping& img, const char* field
 
 //main pattern engine
 
-void Kit::TestPatternScanning() {
+void Kit::TestPatternScanning(char option) {
     printf("\n[====================================================]\n");
     printf("[*] Starting offline Pattern Scanning Engine...\n");
+
+    if (option == 'd') {
+        printf("\n--- Code Integrity (ci.dll) resolving ---\n");
+
+        // Use LoadLibraryEx to bypass file sharing locks and safely map the image
+        HMODULE hCi = LoadLibraryExW(L"C:\\Windows\\System32\\ci.dll", NULL, DONT_RESOLVE_DLL_REFERENCES);
+
+        if (hCi) {
+            uintptr_t ciBase = (uintptr_t)hCi;
+
+            // Dynamically get the size of the module from its PE headers
+            auto dos = (PIMAGE_DOS_HEADER)ciBase;
+            auto nt = (PIMAGE_NT_HEADERS)(ciBase + dos->e_lfanew);
+            size_t ciSize = nt->OptionalHeader.SizeOfImage;
+
+            UINT64 g_CiOptionsRVA = 0;
+
+            // Pattern 1: test dword ptr [CI!g_CiOptions], 200000h
+            const BYTE sig1[] = "\xF7\x05\x00\x00\x00\x00\x00\x00\x20\x00";
+            uintptr_t hit = Scanner::FindPattern(ciBase, ciSize, sig1, "xx????xxxx");
+
+            if (hit) {
+                g_CiOptionsRVA = Scanner::ResolveRelativeAddress(hit, 2, 10) - ciBase;
+            }
+            else {
+                // Pattern 2: test dword ptr [CI!g_CiOptions], 400h
+                const BYTE sig2[] = "\xF7\x05\x00\x00\x00\x00\x00\x04\x00\x00";
+                hit = Scanner::FindPattern(ciBase, ciSize, sig2, "xx????xxxx");
+                if (hit) {
+                    g_CiOptionsRVA = Scanner::ResolveRelativeAddress(hit, 2, 10) - ciBase;
+                }
+                else {
+                    // Pattern 3: bt dword ptr [CI!g_CiOptions], 0Fh
+                    const BYTE sig3[] = "\x0F\xBA\x25\x00\x00\x00\x00\x0F";
+                    hit = Scanner::FindPattern(ciBase, ciSize, sig3, "xxx????x");
+                    if (hit) {
+                        g_CiOptionsRVA = Scanner::ResolveRelativeAddress(hit, 3, 8) - ciBase;
+                    }
+                }
+            }
+
+            if (g_CiOptionsRVA) {
+                UINT64 ciLiveBase = getkrnlbase("ci.dll");
+                if (ciLiveBase) {
+                    UINT64 calcAddress = ciLiveBase + g_CiOptionsRVA;
+
+                    if (offsets.g_CiOptions != 0) {
+                        printf("[+] %-32s -> Address: 0x%llX %s\n", "g_CiOptions", calcAddress, (calcAddress == offsets.g_CiOptions) ? "[MATCH!]" : "[MISMATCH]");
+                    }
+                    else {
+                        offsets.g_CiOptions = calcAddress;
+                        printf("[+] %-32s -> Resolved: 0x%llX [DYNAMIC]\n", "g_CiOptions", calcAddress);
+                    }
+                }
+                else {
+                    printf("[-] ci.dll live base not found. Could not verify RVA: 0x%llX\n", g_CiOptionsRVA);
+                }
+            }
+            else {
+                printf("[-] g_CiOptions -> All 3 fallback patterns failed.\n");
+            }
+
+            FreeLibrary(hCi);
+        }
+        else {
+            printf("[-] Failed to map ci.dll. Error: %lu\n", GetLastError());
+        }
+        return;
+    }
+
 
     ImageMapping ntos{};
     if (!MapImageFile(kDefaultNtosPath, ntos)) {
@@ -365,71 +435,27 @@ void Kit::TestPatternScanning() {
     else {
         printf("[-] %-32s -> Ghost function PsGetNextProcessThread not found.\n", "EP_ThreadListHead");
     }
-    printf("\n--- 8. Code Integrity (ci.dll) ---\n");
 
-    // Use LoadLibraryEx to bypass file sharing locks and safely map the image
-    HMODULE hCi = LoadLibraryExW(L"C:\\Windows\\System32\\ci.dll", NULL, DONT_RESOLVE_DLL_REFERENCES);
+    //EVERYTHING BENEATH THIS LINE IS THE SAME AS IT WAS ON ONLINERESOLVE
 
-    if (hCi) {
-        uintptr_t ciBase = (uintptr_t)hCi;
+    printf("\n\nEasy offline resolves\n");
 
-        // Dynamically get the size of the module from its PE headers
-        auto dos = (PIMAGE_DOS_HEADER)ciBase;
-        auto nt = (PIMAGE_NT_HEADERS)(ciBase + dos->e_lfanew);
-        size_t ciSize = nt->OptionalHeader.SizeOfImage;
-
-        UINT64 g_CiOptionsRVA = 0;
-
-        // Pattern 1: test dword ptr [CI!g_CiOptions], 200000h
-        const BYTE sig1[] = "\xF7\x05\x00\x00\x00\x00\x00\x00\x20\x00";
-        uintptr_t hit = Scanner::FindPattern(ciBase, ciSize, sig1, "xx????xxxx");
-
-        if (hit) {
-            g_CiOptionsRVA = Scanner::ResolveRelativeAddress(hit, 2, 10) - ciBase;
+    // syscall offsets
+    HMODULE ntdll = GetModuleHandleA("ntdll.dll");
+    if (ntdll) { // stupid stinking warning idc
+        FARPROC stub = GetProcAddress(ntdll, "NtSetQuotaInformationFile");
+        if (stub) {
+            uint32_t sysno = *(uint32_t*)((uint8_t*)stub + 4);
+            offsets.Syscall_NtSetQuotaInformationFile = sysno;
+            printf("[+] NtSetQuotaInformationFile Syscall Index: 0x%x\n", sysno);
         }
-        else {
-            // Pattern 2: test dword ptr [CI!g_CiOptions], 400h
-            const BYTE sig2[] = "\xF7\x05\x00\x00\x00\x00\x00\x04\x00\x00";
-            hit = Scanner::FindPattern(ciBase, ciSize, sig2, "xx????xxxx");
-            if (hit) {
-                g_CiOptionsRVA = Scanner::ResolveRelativeAddress(hit, 2, 10) - ciBase;
-            }
-            else {
-                // Pattern 3: bt dword ptr [CI!g_CiOptions], 0Fh
-                const BYTE sig3[] = "\x0F\xBA\x25\x00\x00\x00\x00\x0F";
-                hit = Scanner::FindPattern(ciBase, ciSize, sig3, "xxx????x");
-                if (hit) {
-                    g_CiOptionsRVA = Scanner::ResolveRelativeAddress(hit, 3, 8) - ciBase;
-                }
-            }
-        }
-
-        if (g_CiOptionsRVA) {
-            UINT64 ciLiveBase = getkrnlbase("ci.dll");
-            if (ciLiveBase) {
-                UINT64 calcAddress = ciLiveBase + g_CiOptionsRVA;
-
-                if (offsets.g_CiOptions != 0) {
-                    printf("[+] %-32s -> Address: 0x%llX %s\n", "g_CiOptions", calcAddress, (calcAddress == offsets.g_CiOptions) ? "[MATCH!]" : "[MISMATCH]");
-                }
-                else {
-                    offsets.g_CiOptions = calcAddress;
-                    printf("[+] %-32s -> Resolved: 0x%llX [DYNAMIC]\n", "g_CiOptions", calcAddress);
-                }
-            }
-            else {
-                printf("[-] ci.dll live base not found. Could not verify RVA: 0x%llX\n", g_CiOptionsRVA);
-            }
-        }
-        else {
-            printf("[-] g_CiOptions -> All 3 fallback patterns failed.\n");
-        }
-
-        FreeLibrary(hCi);
     }
-    else {
-        printf("[-] Failed to map ci.dll. Error: %lu\n", GetLastError());
-    }
+
+    // kernlbase 
+    UINT64 ntso = getkrnlbase("ntoskrnl.exe");
+    offsets.NTOSKRNLbase = ntso;
+    printf("[+] ntoskrnl base at: 0x%llx\n", ntso);
+   
     printf("\n[====================================================]\n\n");
     UnmapImageFile(ntos);
 }

@@ -162,7 +162,5 @@ bool Kit::initoffset(char option) {
 
     printf("\n[:0]= Everything dynamic and good !!! \n");   
 
-
-    TestPatternScanning();
     return true;
 }

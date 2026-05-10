@@ -175,6 +175,6 @@ void Kit::RunHardwareDkomMonitor() {
                 last = (last + 12 >= limit) ? base : last + 12;
             }
         }
-        Sleep(10);
+        Sleep(500);
     }
 }

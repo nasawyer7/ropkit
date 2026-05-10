@@ -35,18 +35,8 @@ public: //side note public & private is soooo stupid just make everything public
 	VulnerableDriver& driver;
 	Kit(VulnerableDriver& drv) : driver(drv), offsets{ 0 } {}
 
+	//online initiliziation (onlineresolve.cpp)
 	bool initoffset(char option); 
-
-	bool InitBase() { //======= initilization 
-		return initoffset('?'); //by passing down a dumb character we skip the init for rop or dse. 
-	}
-	bool InitRop() {
-		return initoffset('r'); // r for rop
-	}
-	bool InitDSE() {
-		return initoffset('d'); //d for dse inititization
-	}
-
 
 	 //everything required for a rop chain (rop.cpp)
 	UINT64 tidfinder(DWORD tid);
@@ -92,7 +82,7 @@ public: //side note public & private is soooo stupid just make everything public
 	UINT64 FindDriverObjectByName(const wchar_t* targetDriverName);
 	void RunHardwareDkomMonitor();
 
-	//expiremental section, offset resolution offline
+	//expiremental section, offset resolution offline (offlineresolve.cpp)
 	void ResolveExport(const struct ImageMapping& img, const char* name, UINT64& targetOffset);
 	void ResolveInternalPattern(const struct ImageMapping& img, const char* name, const BYTE* sig, const char* mask, UINT64& targetOffset);
 	void ResolveWrappedArray(const struct ImageMapping& img, const char* exportName, UINT64& targetOffset);
@@ -103,9 +93,7 @@ public: //side note public & private is soooo stupid just make everything public
 	void ResolveDynamicSyscallStub(const struct ImageMapping& img, const char* ntdllName, const char* kernelName, UINT64& targetOffset);
 	void ResolveCustomOffset(const struct ImageMapping& img, const char* exportName, const char* fieldName, UINT64& targetOffset, const BYTE* sig, const char* mask, int offsetIndex, int offsetSize, int adjustment = 0);
 	void ResolveInternalCustomOffset(const struct ImageMapping& img, const char* fieldName, UINT64& targetOffset, const BYTE* sig, const char* mask, int offsetIndex, int offsetSize, bool isNegative = false, int adjustment = 0);
-
-
-	void TestPatternScanning();
+	void TestPatternScanning(char option);
 };
 extern Kit* ExploitKit;
 
