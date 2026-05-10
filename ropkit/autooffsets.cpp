@@ -6,9 +6,6 @@
 #include "GadgetEngine.h"
 #include "SymbolResolver.hpp"
 
-// ========================================================================
-// THE MACROS THAT WENT MISSING!
-// ========================================================================
 #define RESOLVE_FIELD(struct_name, field_name, target_var) \
     if (!ResolveField(struct_name, field_name, offsets.target_var)) { \
         printf("[!] Failed to resolve " struct_name "->" field_name "\n"); \
