@@ -147,11 +147,9 @@
   <ItemGroup>
     <ClCompile Include="autooffsets.cpp" />
     <ClCompile Include="callbacks.cpp" />
-    <ClCompile Include="createdummythread.h" />
     <ClCompile Include="dsedisable.cpp" />
-    <ClCompile Include="dummythread.cpp" />
     <ClCompile Include="eprocess.cpp" />
-    <ClCompile Include="firstrop.cpp" />
+    <ClCompile Include="rop.cpp" />
     <ClCompile Include="keys.cpp" />
     <ClCompile Include="jop.cpp" />
     <ClCompile Include="remap.cpp" />
@@ -173,8 +171,6 @@
     <ClInclude Include="eprocess.h" />
     <ClInclude Include="offsets.h" />
     <ClInclude Include="remap.h" />
-    <ClInclude Include="ropchains.h" />
-    <ClInclude Include="thread.h" />
     <ClInclude Include="VulnerableDriverReadWrite.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

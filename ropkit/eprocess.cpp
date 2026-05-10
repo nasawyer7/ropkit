@@ -48,6 +48,8 @@ UINT64 getprocessbypid(VulnerableDriver& driver, UINT64 pid, const kerneloffsets
 
     UINT64 firstEntry = listEntry;
 
+    //printf("Eprocess list: %llx, uniqueprocid: %llx,  activelinks: %llx\n", listEntry, offsets.EP_UniqueProcessId, offsets.EP_ActiveProcessLinks);
+   
     while (true)
     {
         UINT64 currentpid;

@@ -1,10 +1,10 @@
 #pragma once
-
+//stolen from connar mcgar
 #include <Windows.h>
 #include <Psapi.h>
 
 #ifndef NTSTATUS
-typedef LONG NTSTATUS;
+_Return_type_success_(return >= 0) typedef LONG NTSTATUS;
 #endif
 
 #ifndef DIRECTORY_QUERY
@@ -14,6 +14,7 @@ typedef LONG NTSTATUS;
 #ifndef OBJ_CASE_INSENSITIVE
 #define OBJ_CASE_INSENSITIVE 0x00000040L
 #endif
+
 
 typedef struct _UNICODE_STRING {
     USHORT Length;
@@ -41,9 +42,7 @@ typedef struct _OBJECT_ATTRIBUTES {
     }
 #endif
 
-
-typedef enum _SYSTEM_INFORMATION_CLASS
-{
+typedef enum _SYSTEM_INFORMATION_CLASS {
     SystemBasicInformation,
     SystemProcessorInformation,
     SystemPerformanceInformation,
@@ -127,56 +126,63 @@ typedef enum _SYSTEM_INFORMATION_CLASS
     SystemMemoryListInformation,
     SystemFileCacheInformationEx,
     MaxSystemInfoClass
-
 } SYSTEM_INFORMATION_CLASS;
+
+
 typedef struct _SYSTEM_MODULE {
-    PVOID  Reserved1;        // 8 bytes (was ULONG 4)
-    PVOID  Reserved2;        // 8 bytes (was ULONG 4)
-    PVOID  ImageBaseAddress; // 8 bytes
-    ULONG  ImageSize;        // 4 bytes
-    ULONG  Flags;            // 4 bytes
-    USHORT Id;               // 2 bytes
-    USHORT Rank;             // 2 bytes
-    USHORT w018;             // 2 bytes
-    USHORT NameOffset;       // 2 bytes
-    BYTE   Name[256];        // 256 bytes
+    PVOID  Reserved1;
+    PVOID  Reserved2;
+    PVOID  ImageBaseAddress;
+    ULONG  ImageSize;
+    ULONG  Flags;
+    USHORT Id;
+    USHORT Rank;
+    USHORT w018;
+    USHORT NameOffset;
+    BYTE   Name[256];
 } SYSTEM_MODULE, * PSYSTEM_MODULE;
 
 typedef struct _SYSTEM_MODULE_INFORMATION {
     ULONG         ModulesCount;
-    ULONG         Reserved; // Padding to align the next PVOID to 8 bytes
+    ULONG         Reserved;
     SYSTEM_MODULE Modules[1];
 } SYSTEM_MODULE_INFORMATION, * PSYSTEM_MODULE_INFORMATION;
 
-typedef struct _SYSTEM_HANDLE_TABLE_ENTRY_INFO
-{
-    ULONG ProcessId;
-    UCHAR ObjectTypeNumber;
-    UCHAR Flags;
-    USHORT Handle;
-    void* Object;
-    ACCESS_MASK GrantedAccess;
+typedef struct _SYSTEM_HANDLE_TABLE_ENTRY_INFO {
+    USHORT UniqueProcessId;
+    USHORT CreatorBackTraceIndex;
+    UCHAR  ObjectTypeIndex;
+    UCHAR  HandleAttributes;
+    USHORT HandleValue;
+    PVOID  Object;
+    ULONG  GrantedAccess;
 } SYSTEM_HANDLE, * PSYSTEM_HANDLE;
 
-typedef struct _SYSTEM_HANDLE_INFORMATION
-{
-    ULONG NumberOfHandles;
+typedef struct _SYSTEM_HANDLE_INFORMATION {
+    ULONG         NumberOfHandles;
     SYSTEM_HANDLE Handles[1];
 } SYSTEM_HANDLE_INFORMATION, * PSYSTEM_HANDLE_INFORMATION;
 
-typedef struct _SH_TABLE_ENTRY {
-    USHORT UniqueProcessId, CreatorBackTraceIndex;
-    UCHAR ObjectTypeIndex, HandleAttributes;
-    USHORT HandleValue; PVOID Object; ULONG GrantedAccess;
-} SH_TABLE_ENTRY;
+typedef SYSTEM_HANDLE SH_TABLE_ENTRY, * PSH_TABLE_ENTRY;
+typedef SYSTEM_HANDLE_INFORMATION SH_INFORMATION, * PSH_INFORMATION;
 
-typedef struct _SH_INFORMATION {
-    ULONG NumberOfHandles;
-    SH_TABLE_ENTRY Handles[1];
-} SH_INFORMATION;
 
-typedef NTSTATUS(NTAPI* pNtQuerySystemInformation)(ULONG, PVOID, ULONG, PULONG);
-typedef NTSTATUS(NTAPI* pNtSetQuotaInformationFile)(HANDLE, PVOID, PVOID, ULONG);
-typedef NTSTATUS(WINAPI* NtQuerySystemInformation_t)(SYSTEM_INFORMATION_CLASS SystemInformationClass, PVOID SystemInformation, ULONG SystemInformationLength, PULONG ReturnLength);
-typedef NTSTATUS(NTAPI* PNtOpenDirectoryObject)(PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES);
-typedef NTSTATUS(NTAPI* pNtQuerySystemInformation)(ULONG, PVOID, ULONG, PULONG);
+typedef NTSTATUS(NTAPI* pNtQuerySystemInformation)(
+    ULONG  SystemInformationClass,
+    PVOID  SystemInformation,
+    ULONG  SystemInformationLength,
+    PULONG ReturnLength
+    );
+
+typedef NTSTATUS(NTAPI* pNtSetQuotaInformationFile)(
+    HANDLE FileHandle,
+    PVOID  IoStatusBlock,
+    PVOID  Buffer,
+    ULONG  Length
+    );
+
+typedef NTSTATUS(NTAPI* PNtOpenDirectoryObject)(
+    PHANDLE            DirectoryHandle,
+    ACCESS_MASK        DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes
+    );

@@ -61,7 +61,7 @@ bool initoffset(VulnerableDriver& driver, kerneloffsets& offsets, int other) {
 
         SymbolContext ctx{};
 
-        ctx.process = (HANDLE)0xBADBADBB; //stupid fake handle uhg this is annoying
+        ctx.process = (HANDLE)(UINT_PTR)0xBADBADBB; //stupid fake handle uhg this is annoying //supid compiler errors
 
         SymSetOptions(SYMOPT_DEFERRED_LOADS | SYMOPT_UNDNAME);
         SymInitializeW(ctx.process, L"srv*C:\\symbols*https://msdl.microsoft.com/download/symbols", FALSE);

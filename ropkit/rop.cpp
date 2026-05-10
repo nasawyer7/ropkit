@@ -1,6 +1,7 @@
-#include "ropchains.h"
 
-void ropreturn(VulnerableDriver& driver, UINT64 ntobase, UINT64 targetret, UINT64 threadhandle, const kerneloffsets& offsets) {
+#include "kit.h"
+
+void Kit::ropreturn(UINT64 ntobase, UINT64 targetret, UINT64 threadhandle) {
 	UINT64 zero = 0;
 	UINT64 zwtermthread = ntobase + offsets.ZwTerminateThreadOffset; //old val was 6a64a0
 	//reversed order. 
