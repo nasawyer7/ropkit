@@ -156,8 +156,13 @@ bool Kit::initoffset(char option) {
     offsets.NTOSKRNLbase = ntso;
     printf("[+] ntoskrnl base at: 0x%llx\n", ntso);
 
-    SymCleanup(ctx.process);
+    if (ctx.process != 0 && ctx.process != INVALID_HANDLE_VALUE) {
+        SymCleanup(ctx.process);
+    }
 
-    printf("\n[:0]= Everything dynamic and good !!! \n");
+    printf("\n[:0]= Everything dynamic and good !!! \n");   
+
+
+    TestPatternScanning();
     return true;
 }

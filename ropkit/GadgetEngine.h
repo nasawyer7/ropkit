@@ -107,7 +107,7 @@ static const std::vector<ExpectedSymbol> kExpectedSymbols = {
     {"_GUID Guid", "_ETW_GUID_ENTRY"},
 };
 
-std::optional<std::wstring> GetEnvVar(const wchar_t* name) {
+inline std::optional<std::wstring> GetEnvVar(const wchar_t* name) {
     wchar_t* value = nullptr;
     size_t len = 0;
     if (_wdupenv_s(&value, &len, name) != 0 || value == nullptr) {
@@ -118,7 +118,7 @@ std::optional<std::wstring> GetEnvVar(const wchar_t* name) {
     return result;
 }
 
-std::wstring ToWide(const std::string& value) {
+inline std::wstring ToWide(const std::string& value) {
     if (value.empty()) return L"";
     const int sizeNeeded = MultiByteToWideChar(CP_UTF8, 0, value.c_str(), static_cast<int>(value.size()), nullptr, 0);
     std::wstring result(sizeNeeded, L'\0');
@@ -126,7 +126,8 @@ std::wstring ToWide(const std::string& value) {
     return result;
 }
 
-std::string ToNarrow(const std::wstring& value) {
+
+inline std::string ToNarrow(const std::wstring& value) {
     if (value.empty()) return "";
     const int sizeNeeded = WideCharToMultiByte(CP_UTF8, 0, value.c_str(), static_cast<int>(value.size()), nullptr, 0, nullptr, nullptr);
     std::string result(sizeNeeded, '\0');
@@ -134,14 +135,15 @@ std::string ToNarrow(const std::wstring& value) {
     return result;
 }
 
-std::wstring GetSymbolPath() {
+
+inline std::wstring GetSymbolPath() {
     wchar_t buffer[4096] = {};
     const DWORD len = GetEnvironmentVariableW(L"_NT_SYMBOL_PATH", buffer, static_cast<DWORD>(std::size(buffer)));
     if (len > 0 && len < std::size(buffer)) return std::wstring(buffer, len);
     return kDefaultSymbolPath;
 }
 
-ParsedSymbolName ParseSymbolName(const std::string& typeAndName) {
+inline ParsedSymbolName ParseSymbolName(const std::string& typeAndName) {
     const auto lastSpace = typeAndName.rfind(' ');
     if (lastSpace == std::string::npos) return { "", typeAndName };
     ParsedSymbolName parsed;
@@ -149,7 +151,7 @@ ParsedSymbolName ParseSymbolName(const std::string& typeAndName) {
     parsed.name = typeAndName.substr(lastSpace + 1);
     return parsed;
 }
-
+/*
 std::string FormatHex(unsigned long value) {
     char buffer[32] = {};
     sprintf_s(buffer, "0x%lX", value);
@@ -161,8 +163,9 @@ std::string FormatHex64(DWORD64 value) {
     sprintf_s(buffer, "0x%llX", static_cast<unsigned long long>(value));
     return std::string(buffer);
 }
+*/
 
-void LoadLocalDebugDlls() {
+inline void LoadLocalDebugDlls() {
     wchar_t modulePath[MAX_PATH] = {};
     DWORD len = GetModuleFileNameW(nullptr, modulePath, MAX_PATH);
     if (len == 0 || len == MAX_PATH) return;
@@ -176,7 +179,7 @@ void LoadLocalDebugDlls() {
     }
 }
 
-bool InitializeSymbols(const std::wstring& ntosPath, const std::wstring& symbolPath, SymbolContext& ctx) {
+inline bool InitializeSymbols(const std::wstring& ntosPath, const std::wstring& symbolPath, SymbolContext& ctx) {
     LoadLocalDebugDlls();
     ctx.process = GetCurrentProcess();
     DWORD symOptions = SYMOPT_DEFERRED_LOADS | SYMOPT_FAIL_CRITICAL_ERRORS | SYMOPT_UNDNAME | SYMOPT_NO_PROMPTS;
@@ -194,7 +197,7 @@ bool InitializeSymbols(const std::wstring& ntosPath, const std::wstring& symbolP
     return true;
 }
 
-std::optional<std::wstring> GetTypeName(const SymbolContext& ctx, ULONG typeId) {
+inline std::optional<std::wstring> GetTypeName(const SymbolContext& ctx, ULONG typeId) {
     PWSTR name = nullptr;
     if (!SymGetTypeInfo(ctx.process, ctx.moduleBase, typeId, TI_GET_SYMNAME, &name) || name == nullptr) return std::nullopt;
     std::wstring result(name);
@@ -202,7 +205,7 @@ std::optional<std::wstring> GetTypeName(const SymbolContext& ctx, ULONG typeId) 
     return result;
 }
 
-std::optional<ULONG> ResolveUdtTypeId(const SymbolContext& ctx, const std::wstring& rawName) {
+inline std::optional<ULONG> ResolveUdtTypeId(const SymbolContext& ctx, const std::wstring& rawName) {
     std::vector<std::wstring> names;
     const bool hasBang = rawName.find(L'!') != std::wstring::npos;
     auto addVariants = [&](const std::wstring& n) {
@@ -223,7 +226,7 @@ std::optional<ULONG> ResolveUdtTypeId(const SymbolContext& ctx, const std::wstri
     }
     return std::nullopt;
 }
-std::string ResolveBaseType(DWORD baseType, DWORD64 length) {
+inline std::string ResolveBaseType(DWORD baseType, DWORD64 length) {
     switch (baseType) {
     case btVoid: return "VOID";
     case btChar: return "CHAR";
@@ -261,7 +264,7 @@ std::string ResolveBaseType(DWORD baseType, DWORD64 length) {
     return "";
 }
 
-std::string ResolveTypeName(const SymbolContext& ctx, ULONG typeId, int depth = 0) {
+inline std::string ResolveTypeName(const SymbolContext& ctx, ULONG typeId, int depth = 0) {
     if (depth > 16) return "<type?>";
     DWORD tag = 0;
     if (!SymGetTypeInfo(ctx.process, ctx.moduleBase, typeId, TI_GET_SYMTAG, &tag)) return "<type?>";
@@ -299,7 +302,7 @@ std::string ResolveTypeName(const SymbolContext& ctx, ULONG typeId, int depth = 
     }
 }
 
-bool MapImageFile(const std::wstring& path, ImageMapping& img) {
+inline bool MapImageFile(const std::wstring& path, ImageMapping& img) {
     img.file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (img.file == INVALID_HANDLE_VALUE) { img.file = nullptr; return false; }
     img.mapping = CreateFileMappingW(img.file, nullptr, PAGE_READONLY | SEC_IMAGE, 0, 0, nullptr);
@@ -323,7 +326,7 @@ bool MapImageFile(const std::wstring& path, ImageMapping& img) {
     return true;
 }
 
-void UnmapImageFile(ImageMapping& img) {
+inline void UnmapImageFile(ImageMapping& img) {
     if (img.view) UnmapViewOfFile(img.view);
     if (img.mapping) CloseHandle(img.mapping);
     if (img.file) CloseHandle(img.file);
@@ -342,7 +345,7 @@ static const char* kGpr64[16] = {
     "r8","r9","r10","r11","r12","r13","r14","r15"
 };
 
-std::string NormalizeGadgetText(const std::string& in) {
+inline std::string NormalizeGadgetText(const std::string& in) {
     std::string out;
     bool lastSpace = false;
     for (char c : in) {
@@ -357,14 +360,14 @@ std::string NormalizeGadgetText(const std::string& in) {
     return out;
 }
 
-bool ParseRegFromOpcode(unsigned char rex, unsigned char base, int& regOut) {
+inline bool ParseRegFromOpcode(unsigned char rex, unsigned char base, int& regOut) {
     int idx = base & 0x7;
     if (rex & 0x01) idx |= 0x8; // REX.B
     regOut = idx;
     return idx < 16;
 }
 
-bool ParseRegReg(unsigned char rex, unsigned char modrm, int& reg, int& rm) {
+inline bool ParseRegReg(unsigned char rex, unsigned char modrm, int& reg, int& rm) {
     int regIdx = ((modrm >> 3) & 7);
     int rmIdx = (modrm & 7);
     if (rex & 0x04) regIdx |= 0x8; // REX.R
@@ -373,7 +376,7 @@ bool ParseRegReg(unsigned char rex, unsigned char modrm, int& reg, int& rm) {
     return reg < 16 && rm < 16;
 }
 
-DecodedInstr DecodeOne(const BYTE* p, size_t maxLen) {
+inline DecodedInstr DecodeOne(const BYTE* p, size_t maxLen) {
     DecodedInstr di{};
     if (maxLen == 0) return di;
     size_t idx = 0;
@@ -528,7 +531,7 @@ DecodedInstr DecodeOne(const BYTE* p, size_t maxLen) {
     return di; // unknown/unsupported
 }
 
-std::optional<std::string> DescribeGadget(const BYTE* data, size_t len, bool requireRet) {
+inline std::optional<std::string> DescribeGadget(const BYTE* data, size_t len, bool requireRet) {
     std::vector<std::string> parts;
     bool seenRet = false;
     size_t offset = 0;
@@ -549,7 +552,7 @@ std::optional<std::string> DescribeGadget(const BYTE* data, size_t len, bool req
     return oss.str();
 }
 
-std::vector<unsigned long> FindGadgetByText(const ImageMapping& img, const std::string& query, bool requireRet) {
+inline std::vector<unsigned long> FindGadgetByText(const ImageMapping& img, const std::string& query, bool requireRet) {
     std::vector<unsigned long> hits;
     std::string normQuery = NormalizeGadgetText(query);
     const size_t maxLook = 12;
@@ -570,7 +573,7 @@ std::vector<unsigned long> FindGadgetByText(const ImageMapping& img, const std::
     return hits;
 }
 
-std::vector<unsigned long> FindPattern(const ImageMapping& img, const std::vector<BYTE>& pattern) {
+inline std::vector<unsigned long> FindPattern(const ImageMapping& img, const std::vector<BYTE>& pattern) {
     std::vector<unsigned long> results;
     if (!img.view || pattern.empty() || img.size < pattern.size()) return results;
     size_t limit = img.size - pattern.size();
@@ -579,7 +582,7 @@ std::vector<unsigned long> FindPattern(const ImageMapping& img, const std::vecto
     }
     return results;
 }
-std::optional<FoundOffset> FindFieldOffsetByTypeId(const SymbolContext& ctx, ULONG typeId, const std::wstring& containerName, const ParsedSymbolName& parsed) {
+inline std::optional<FoundOffset> FindFieldOffsetByTypeId(const SymbolContext& ctx, ULONG typeId, const std::wstring& containerName, const ParsedSymbolName& parsed) {
     DWORD childrenCount = 0;
     if (!SymGetTypeInfo(ctx.process, ctx.moduleBase, typeId, TI_GET_CHILDRENCOUNT, &childrenCount) || childrenCount == 0) return std::nullopt;
     struct LocalFindChildren { DWORD Count; ULONG Start; ULONG ChildId[1]; };
@@ -600,7 +603,7 @@ std::optional<FoundOffset> FindFieldOffsetByTypeId(const SymbolContext& ctx, ULO
     return std::nullopt;
 }
 
-std::optional<FoundOffset> FindFieldInStruct(const SymbolContext& ctx, const std::wstring& structName, const ParsedSymbolName& parsed) {
+inline std::optional<FoundOffset> FindFieldInStruct(const SymbolContext& ctx, const std::wstring& structName, const ParsedSymbolName& parsed) {
     auto resolved = ResolveUdtTypeId(ctx, structName);
     if (!resolved.has_value()) return std::nullopt;
     const ULONG typeId = resolved.value();
@@ -608,7 +611,7 @@ std::optional<FoundOffset> FindFieldInStruct(const SymbolContext& ctx, const std
     return FindFieldOffsetByTypeId(ctx, typeId, containerName.value_or(structName), parsed);
 }
 
-std::optional<FoundOffset> FindFieldInAnyStruct(const SymbolContext& ctx, const ParsedSymbolName& parsed) {
+inline std::optional<FoundOffset> FindFieldInAnyStruct(const SymbolContext& ctx, const ParsedSymbolName& parsed) {
     struct ScanState { const SymbolContext* ctx; const ParsedSymbolName* parsed; std::optional<FoundOffset> found; } state{ &ctx, &parsed, std::nullopt };
     auto callback = [](PSYMBOL_INFOW symInfo, ULONG, PVOID userContext) -> BOOL {
         auto* st = static_cast<ScanState*>(userContext);
@@ -624,7 +627,7 @@ std::optional<FoundOffset> FindFieldInAnyStruct(const SymbolContext& ctx, const 
     return state.found;
 }
 
-std::vector<FoundOffset> FindFieldInAllStructs(const SymbolContext& ctx, const ParsedSymbolName& parsed) {
+inline std::vector<FoundOffset> FindFieldInAllStructs(const SymbolContext& ctx, const ParsedSymbolName& parsed) {
     struct ScanState { const SymbolContext* ctx; const ParsedSymbolName* parsed; std::vector<FoundOffset> results; } state{ &ctx, &parsed, {} };
     auto callback = [](PSYMBOL_INFOW symInfo, ULONG, PVOID userContext) -> BOOL {
         auto* st = static_cast<ScanState*>(userContext);
@@ -640,7 +643,7 @@ std::vector<FoundOffset> FindFieldInAllStructs(const SymbolContext& ctx, const P
     return state.results;
 }
 
-std::optional<std::vector<MemberInfo>> DumpStructMembers(const SymbolContext& ctx, const std::wstring& structName) {
+inline std::optional<std::vector<MemberInfo>> DumpStructMembers(const SymbolContext& ctx, const std::wstring& structName) {
     auto resolved = ResolveUdtTypeId(ctx, structName);
     if (!resolved.has_value()) return std::nullopt;
     const ULONG typeId = resolved.value();
@@ -667,7 +670,7 @@ std::optional<std::vector<MemberInfo>> DumpStructMembers(const SymbolContext& ct
     return members;
 }
 
-std::optional<FoundOffset> FindGlobal(const SymbolContext& ctx, const ParsedSymbolName& parsed) {
+inline std::optional<FoundOffset> FindGlobal(const SymbolContext& ctx, const ParsedSymbolName& parsed) {
     std::vector<unsigned char> buffer(sizeof(SYMBOL_INFOW) + MAX_SYM_NAME * sizeof(wchar_t));
     auto symInfo = reinterpret_cast<PSYMBOL_INFOW>(buffer.data());
     symInfo->SizeOfStruct = sizeof(SYMBOL_INFOW);
@@ -686,7 +689,7 @@ struct SymbolResult {
     ULONG size;
 };
 
-std::optional<SymbolResult> GetSymbolInfo(const SymbolContext& ctx, const std::string& name) {
+inline std::optional<SymbolResult> GetSymbolInfo(const SymbolContext& ctx, const std::string& name) {
     std::vector<unsigned char> buffer(sizeof(SYMBOL_INFOW) + MAX_SYM_NAME * sizeof(wchar_t));
     auto symInfo = reinterpret_cast<PSYMBOL_INFOW>(buffer.data());
     symInfo->SizeOfStruct = sizeof(SYMBOL_INFOW);

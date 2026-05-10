@@ -147,7 +147,7 @@ void Kit::ParseNormalCallbacks(UINT64 callbacklist, const std::vector<DriverInfo
 
 
 
-UINT64 Kit::removecallback() {
+void Kit::removecallback() {
 	std::vector<DriverInfo> driverlist = initdriverinfo();
 	//find offset at ntoskrnl to find the list
 	UINT64 notifylist;

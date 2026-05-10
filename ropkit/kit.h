@@ -55,7 +55,6 @@ public: //side note public & private is soooo stupid just make everything public
 	void setuprop();
 	void ropreturn(UINT64 ntobase, UINT64 targetret, UINT64 threadhandle);
 
-
 	//everything relating to eprocess structure (eprocess.cpp) -- these structures are heavily reused across other classes. be careful deleting
 	UINT64 admineprocess();
 	UINT64 getprocessbypid(UINT64 pid);
@@ -84,7 +83,7 @@ public: //side note public & private is soooo stupid just make everything public
 	//everything to do with callback removal (callback.cpp)
 	void ParseLinkedListCallbacks(UINT64 listHead, const std::vector<DriverInfo>& driverlist);
 	void ParseNormalCallbacks(UINT64 callbacklist, const std::vector<DriverInfo>& driverlist);
-	UINT64 removecallback();
+	void removecallback();
 
 	//driver signing enforcement disable (dse.cpp)
 	void DisableDSE();
@@ -92,6 +91,21 @@ public: //side note public & private is soooo stupid just make everything public
 	//keylogging section (keys.cpp). also the finddriverobjectbyname function can be very useful for later, possibly. 
 	UINT64 FindDriverObjectByName(const wchar_t* targetDriverName);
 	void RunHardwareDkomMonitor();
+
+	//expiremental section, offset resolution offline
+	void ResolveExport(const struct ImageMapping& img, const char* name, UINT64& targetOffset);
+	void ResolveInternalPattern(const struct ImageMapping& img, const char* name, const BYTE* sig, const char* mask, UINT64& targetOffset);
+	void ResolveWrappedArray(const struct ImageMapping& img, const char* exportName, UINT64& targetOffset);
+	void ResolveDirectGlobal(const struct ImageMapping& img, const char* exportName, const char* internalName, UINT64& targetOffset, const BYTE* pattern, const char* mask);
+	void ResolveStructOffset(const struct ImageMapping& img, const char* exportName, const char* fieldName, UINT64& targetOffset, int offsetAdjustment = 0);
+	void ResolveWrappedStructOffset(const struct ImageMapping& img, const char* exportName, const char* fieldName, UINT64& targetOffset, int offsetAdjustment = 0);
+	void ResolveSSDT(const struct ImageMapping& img, UINT64& targetOffset);
+	void ResolveDynamicSyscallStub(const struct ImageMapping& img, const char* ntdllName, const char* kernelName, UINT64& targetOffset);
+	void ResolveCustomOffset(const struct ImageMapping& img, const char* exportName, const char* fieldName, UINT64& targetOffset, const BYTE* sig, const char* mask, int offsetIndex, int offsetSize, int adjustment = 0);
+	void ResolveInternalCustomOffset(const struct ImageMapping& img, const char* fieldName, UINT64& targetOffset, const BYTE* sig, const char* mask, int offsetIndex, int offsetSize, bool isNegative = false, int adjustment = 0);
+
+
+	void TestPatternScanning();
 };
 extern Kit* ExploitKit;
 
