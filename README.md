@@ -84,6 +84,17 @@ My jop chain requires both an nvidia driver and an old procmon driver to functio
 
 I also remove callbacks from edrs, but that is a EDR blinding technique. 
 
+# Offset Resolution
+
+This kit supports offset resolution in three seperate ways. 
+1. Online resolution using the dlls dbghelp.dll and symsrv.dll (included in release). Also reaches out to microsoft servers to download PDBs. This logic is based off of these two projects: https://github.com/nasawyer7/NTKernelWalkerLib. Logic is included in NtoskrnlStructs.cpp and SymbolResolver.cpp. 
+- This is by far the best method of offset resolution, however it is also the "loudest". Which is why I have included an offline version. 
+2. Offline resolution using many different types of pattern scanning techniques. Logic in offlineresolver.cpp.
+- This will likely break at some point in time! Currently, everything is completly functional as of 05/10/2026. However, there are many offsets that are likely to change. 
+3. Gadget resolution based on https://github.com/nasawyer7/ntoskrnlwalker. This is all offline scanning using jsaccos engine. Used for the rop chain, scanning done in GadgetEngine.h.
+
+Want to be completly silent when you run this? Just hardcode the offsets instead. Then, your project will break every month in ntoskrnl, and the eprocess structs will break every 6 months or so. 
+
 # most useful resources:
 This was made by combining other people's research together into an easy to use project. 
 
