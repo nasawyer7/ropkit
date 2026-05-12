@@ -76,13 +76,25 @@ This project makes it extremely easy to setup other methods of code execution. R
 
 The current version uses the unsigned Vulnerable Driver used in .sys. If you simply want to set this up and run this project as is, start that driver with sc.exe and compile this framework. 
 
-To successfully use the dynamic offsets, you need some dll's included in useful. These are windows sdk dll's, you can provide new copies as well. 
+To successfully use the dynamic offsets, you need some dll's included in the release. These are windows sdk dll's, you can provide new copies as well. 
 
 # Callbacks and Jop chain
 
 My jop chain requires both an nvidia driver and an old procmon driver to function. The drivers are incldued in the release folder. 
 
 I also remove callbacks from edrs, but that is a EDR blinding technique. 
+
+# Offset Resolution
+
+This kit supports offset resolution in three seperate ways. 
+1. Online resolution using the dlls dbghelp.dll and symsrv.dll (included in release). Also reaches out to microsoft servers to download PDBs. This logic is based off of these two projects: https://github.com/nasawyer7/NTKernelWalkerLib. Logic is included in NtoskrnlStructs.cpp and SymbolResolver.cpp. 
+- This is by far the best method of offset resolution, however it is also the "loudest". Which is why I have included an offline version. 
+2. Offline resolution using many different types of pattern scanning techniques. Logic in offlineresolver.cpp.
+- This will likely break at some point in time! Currently, everything is completly functional as of 05/10/2026. However, there are many offsets that are likely to change.
+- There is also a function called test which compares the current offsets to the offline offset values. If you would like to use the offline version, run the test function to verify that it works. 
+3. Gadget resolution based on https://github.com/nasawyer7/ntoskrnlwalker. This is all offline scanning using jsaccos engine. Used for the rop chain, scanning done in GadgetEngine.h.
+
+Want to be completly silent when you run this? Just hardcode the offsets instead. Then, your project will break every month in ntoskrnl, and the eprocess structs will break every 6 months or so. 
 
 # most useful resources:
 This was made by combining other people's research together into an easy to use project. 
