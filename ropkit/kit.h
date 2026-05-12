@@ -39,6 +39,7 @@ public: //side note public & private is soooo stupid just make everything public
 	bool initoffset(char option); 
 
 	 //everything required for a rop chain (rop.cpp)
+	HANDLE createdummyThread(void);
 	UINT64 tidfinder(DWORD tid);
 	UINT64 stackbasefinder(UINT64 ethread);
 	UINT64 targetretaddress(UINT64 stackbase, UINT64 ntobase);
@@ -94,6 +95,11 @@ public: //side note public & private is soooo stupid just make everything public
 	void ResolveCustomOffset(const struct ImageMapping& img, const char* exportName, const char* fieldName, UINT64& targetOffset, const BYTE* sig, const char* mask, int offsetIndex, int offsetSize, int adjustment = 0);
 	void ResolveInternalCustomOffset(const struct ImageMapping& img, const char* fieldName, UINT64& targetOffset, const BYTE* sig, const char* mask, int offsetIndex, int offsetSize, bool isNegative = false, int adjustment = 0);
 	void TestPatternScanning(char option);
+
+
+	//stack frame section
+	void FrameEdit();
+
 };
 extern Kit* ExploitKit;
 

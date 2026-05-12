@@ -121,6 +121,7 @@ bool Kit::initoffset(char option) {
     RESOLVE_FIELD("_EPROCESS", "Protection", EP_PS_PROTECTION);
     RESOLVE_FIELD("_EPROCESS", "SignatureLevel", EP_SignatureLevel);
     RESOLVE_FIELD("_KTHREAD", "SuspendCount", KT_SuspendCount);
+    RESOLVE_FIELD("_KTHREAD", "TrapFrame", KT_TrapFrame);
     RESOLVE_FIELD("_OBJECT_TYPE", "CallbackList", ObjectTypeCallbackList);
 
     RESOLVE_SYM("KiApcInterrupt", KiApcInterruptBase);

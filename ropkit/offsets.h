@@ -17,6 +17,7 @@ struct kerneloffsets {
 	UINT64 KT_SuspendCount;
 	UINT64 KT_StackBase;
 	UINT64 MI_PageLists;
+	UINT64 KT_TrapFrame;
 
 	UINT64 ObjectTypeCallbackList;
 

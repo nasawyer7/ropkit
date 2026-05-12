@@ -145,6 +145,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="frame.cpp" />
     <ClCompile Include="onlineresolve.cpp" />
     <ClCompile Include="callbacks.cpp" />
     <ClCompile Include="dsedisable.cpp" />
@@ -153,7 +154,7 @@
     <ClCompile Include="keys.cpp" />
     <ClCompile Include="jop.cpp" />
     <ClCompile Include="remap.cpp" />
-    <ClCompile Include="ropkit.cpp" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="SymbolResolver.cpp" />
     <ClCompile Include="NtoskrnlStructs.cpp" />
     <ClCompile Include="offlineresolve.cpp" />
