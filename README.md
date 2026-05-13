@@ -22,7 +22,8 @@ Run in interactive mode without any cli arguments, or use cli arguments.
 * dummy: Creates a small rop chain that simply returns after it finishes. Edit away!
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 * unfreeze pid: same but psresumeprocess.
-* jop pid: jop chain to freeze a pid. It launches the program again with the argumentsd exename bot pid. This process will freeze. 
+* jop pid: jop chain to freeze a pid. It launches the program again with the argumentsd exename bot pid. This process will freeze.
+* frame: useful for data exfil / callbacks. Launches ZwOpenFile by editing stack frames. 
 
 # Data only features
 
@@ -47,6 +48,7 @@ There are four main methods of executing code in the kernel on windows that I am
 | Callback hijack | N/A with DKOM, otherwise HLAT/Intel VT-RP | N/A in my implementation, otherwise Driver without CFG | 
 | COP/JOP chain   | N/A              | Driver without CFG                             |
 | SSDT hijack     | HLAT/Intel VT-RP | N/A                      |
+| Trap Frame Edit | N/A | N/A |
 
 
 This can remove PPL, but does not bypass Credential Guard. That requires physical memory r/w, not just a kernel r/w. 
@@ -58,6 +60,9 @@ I implement each of these in unique ways, because previous implementations now f
 2. Callback hijack: I don't really do any callback hijacking as much as simply reading buffers holding keystrokes. Works for legacy style keyboards that proxmox uses. A user can also remove the callbacks on EDR's. 
 3. JOP chain: New method using old ideas. https://nathan2.com/posts/jop/
 4. SSDT hijack: Uses a remap attack on ssdt to bypass kdp. https://nathan2.com/posts/remap/
+5. Trap frame hijack. Novel method that begins a chain. https://nathan2.com/posts/trap/
+- I use this to call ZwOpenFile on a network share. This allows data exfil over UDP in the A NAME record, or can beacon out to an external address as a heartbeat. 
+- I do not have a computer with shadow stacks to test this. I beleive that the payload would still be sent, however the computer would likely bluescreen after. 
 
 
 # BYOVD and Initial setup
