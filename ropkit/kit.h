@@ -96,6 +96,7 @@ public: //side note public & private is soooo stupid just make everything public
 	void ResolveInternalCustomOffset(const struct ImageMapping& img, const char* fieldName, UINT64& targetOffset, const BYTE* sig, const char* mask, int offsetIndex, int offsetSize, bool isNegative = false, int adjustment = 0);
 	void TestPatternScanning(char option);
 
+	UINT64 GetSectionRva(const ImageMapping& img, const char* sectionName);
 
 	//stack frame section
 	void FrameEdit();

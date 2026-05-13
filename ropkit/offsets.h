@@ -47,6 +47,7 @@ struct kerneloffsets {
 
 
 	UINT64 NTOSKRNLbase;
+	UINT64 NTOSKRNLdata;
 	UINT64 nvlddmkmbase;
 
 	UINT64 GADGET_pop_rcx_ret;

@@ -55,6 +55,24 @@ uintptr_t GetExportAddressInMapping(const ImageMapping& img, const char* exportN
 
 //helper functions in my class
 
+UINT64 Kit::GetSectionRva(const ImageMapping& img, const char* sectionName) {
+    uintptr_t base = (uintptr_t)img.view;
+    if (!base) return 0;
+
+    auto dosHeader = (PIMAGE_DOS_HEADER)base;
+    auto ntHeaders = (PIMAGE_NT_HEADERS)(base + dosHeader->e_lfanew);
+
+    PIMAGE_SECTION_HEADER sectionHeader = IMAGE_FIRST_SECTION(ntHeaders);
+
+    // look for data name
+    for (WORD i = 0; i < ntHeaders->FileHeader.NumberOfSections; i++) {
+        if (strncmp((const char*)sectionHeader[i].Name, sectionName, 8) == 0) {
+            return sectionHeader[i].VirtualAddress; // returns rva
+        }
+    }
+    return 0;
+}
+
 void Kit::ResolveExport(const ImageMapping& img, const char* name, UINT64& targetOffset) {
     UINT64 rva = GetExportAddressInMapping(img, name);
     if (rva) {

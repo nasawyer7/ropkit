@@ -21,25 +21,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ropkit.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="createdummythread.h">
-      <Filter>Header Files\thread</Filter>
-    </ClCompile>
     <ClCompile Include="eprocess.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dummythread.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="thread.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="firstrop.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="autooffsets.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="remap.cpp">
@@ -66,19 +48,25 @@
     <ClCompile Include="dsedisable.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="frame.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="reliableresolver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rop.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="offlineresolve.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="global.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="ntdll.h">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="eprocess.h">
-      <Filter>Header Files\processtructs</Filter>
-    </ClInclude>
-    <ClInclude Include="ropchains.h">
-      <Filter>Header Files\processtructs</Filter>
     </ClInclude>
     <ClInclude Include="offsets.h">
       <Filter>Header Files\processtructs</Filter>
@@ -86,25 +74,10 @@
     <ClInclude Include="GadgetEngine.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="remap.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="VulnerableDriverReadWrite.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="thread.h">
-      <Filter>Header Files\thread</Filter>
-    </ClInclude>
-    <ClInclude Include="jop.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="keys.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="callbacks.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="dsedisable.h">
+    <ClInclude Include="kit.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

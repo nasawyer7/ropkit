@@ -146,7 +146,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="frame.cpp" />
-    <ClCompile Include="onlineresolve.cpp" />
+    <ClCompile Include="reliableresolver.cpp" />
     <ClCompile Include="callbacks.cpp" />
     <ClCompile Include="dsedisable.cpp" />
     <ClCompile Include="eprocess.cpp" />
