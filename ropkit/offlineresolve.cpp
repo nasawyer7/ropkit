@@ -393,6 +393,14 @@ void Kit::TestPatternScanning(char option) {
     // Fix: Added +16 (0x10) adjustment! InitialStack is 0x28. 0x28 + 16 = 0x38 (StackBase)
     ResolveCustomOffset(ntos, "IoGetInitialStack", "KT_StackBase", offsets.KT_StackBase, (const BYTE*)"\x48\x8B\x40\x00\xC3", "xxx?x", 3, 1, 16);
 
+    if (offsets.KT_TrapFrame != 0) {
+        printf("[+] %-32s -> Off: 0x%x   %s\n", "KT_TrapFrame", 0x90, (offsets.KT_TrapFrame == 0x90) ? "[MATCH!]" : "[MISMATCH]");
+    }
+    else {
+        offsets.KT_TrapFrame = 0x90;
+        printf("[+] %-32s -> Resolved: 0x90 [STATIC - Win10/11 x64]\n", "KT_TrapFrame");
+    }
+
     // KeResumeThread -> KT_SuspendCount (0F BE 83 ?? ?? 00 00 3B F8)
     const BYTE suspendSig[] = "\x0F\xBE\x83\x00\x00\x00\x00\x3B\xF8";
     ResolveInternalCustomOffset(ntos, "KT_SuspendCount", offsets.KT_SuspendCount, suspendSig, "xxx??xxxx", 3, 4);

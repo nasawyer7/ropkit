@@ -99,7 +99,7 @@ public: //side note public & private is soooo stupid just make everything public
 
 	//stack frame section
 	void FrameEdit();
-
+	void setupFrameEdit(UINT64 scratch, UINT64 stackbase, const char* ipAddress);
 };
 extern Kit* ExploitKit;
 

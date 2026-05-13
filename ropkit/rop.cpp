@@ -134,7 +134,7 @@ void Kit::setuprop() {
     DWORD tid = GetThreadId(getthreadHandle);
     if (getthreadHandle == (HANDLE)-1)
     {
-        printf("[-] Error! Couldn't create the \"dummy thread\". Error: 0x%lx\n", GetLastError());
+        printf("[-] Error! Couldn't create the thread. idk why lol, this has never happened to me.\n");
         return;
     }
     printf("[+] Created the \"dummy thread\"!\n");
