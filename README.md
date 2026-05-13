@@ -76,7 +76,9 @@ This project makes it extremely easy to setup other methods of code execution. R
 
 The current version uses the unsigned Vulnerable Driver used in .sys. If you simply want to set this up and run this project as is, start that driver with sc.exe and compile this framework. 
 
-To successfully use the dynamic offsets, you need some dll's included in the release. These are windows sdk dll's, you can provide new copies as well. 
+The VulnerableDriver.sys includes a function to leak eprocess, which occurs in some exploits. A second driver titled patched is located in the releases as well, and this removes a memory issue with the driver that stops blue screens. It also removes the eprocess leak, and must be run as admin as a result. 
+
+To successfully use the online dynamic offsets, you need some dll's included in the release. These are windows sdk dll's, you can provide new copies as well. 
 
 # Callbacks and Jop chain
 
