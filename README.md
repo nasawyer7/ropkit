@@ -1,4 +1,8 @@
 # ropkit
+
+Presented at Defcon 34 at Malware Village!
+More links here: https://nathan2.com/posts/ropkit
+
 #### Given a virtual r/w primitive, this is able to execute data kernel attacks kernel code execution 
 
 You bring the r/w primitive from a vulnerable driver, I provide an easy framework for turning that into useful red teaming functions on an device with HVCI. 
