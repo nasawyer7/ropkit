@@ -27,7 +27,7 @@ Run in interactive mode without any cli arguments, or use cli arguments.
 * freeze pid: ssdt hijack and issues a syscall to psuspendprocess.
 * unfreeze pid: same but psresumeprocess.
 * jop pid: jop chain to freeze a pid. It launches the program again with the argumentsd exename bot pid. This process will freeze.
-* frame: useful for data exfil / callbacks. Launches ZwOpenFile by editing stack frames. 
+* frame: useful for data exfil / callbacks. Launches ZwOpenFile by editing stack frames. Blocked by Shadow stacks. 
 
 # Data only features
 
@@ -48,11 +48,11 @@ There are four main methods of executing code in the kernel on windows that I am
 
 | Method          | Blocked by       | Requires                                       |
 | --------------- | ---------------- | ---------------------------------------------- |
-| Rop chain       | Shadow stacks    | N/A                                            |
+| Rop chain       | Shadow Stacks    | N/A                                            |
 | Callback hijack | N/A with DKOM, otherwise HLAT/Intel VT-RP | N/A in my implementation, otherwise Driver without CFG | 
 | COP/JOP chain   | N/A              | Driver without CFG                             |
 | SSDT hijack     | HLAT/Intel VT-RP | N/A                      |
-| Trap Frame Edit | N/A | N/A |
+| Trap Frame Edit | Shadow Stacks | N/A |
 
 
 This can remove PPL, but does not bypass Credential Guard. That requires physical memory r/w, not just a kernel r/w. 
